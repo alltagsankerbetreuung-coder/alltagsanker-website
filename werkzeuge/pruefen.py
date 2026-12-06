@@ -35,7 +35,8 @@ ALTE_EMAIL = "alltagsankerbetreuung@gmail.com"
 VERBOTEN = [
     (r"€|\bEuro\b|\bEUR\b", "Preis oder Betrag"),
     (r"\bUSt\b|Umsatzsteuer|Mehrwertsteuer|MwSt", "Hinweis zur Umsatzsteuer"),
-    (r"§\s*45|anerkannt|Anerkennung", "Hinweis auf die Anerkennung"),
+    # Seit 06.12.2026 anerkannt (Stadt Bottrop); Julian: „Von der Stadt Bottrop anerkannt“ darf auf die Seite. Paragrafen weiter nicht.
+    (r"§\s*45", "Paragraf zur Anerkennung (bitte in einfachen Worten)"),
     (r"\b(Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)s?\b", "Wochentag"),
     (r"\b\d{1,2}([.:]\d{2})?\s*Uhr\b", "Uhrzeit"),
     (r"\b\d+\s*(Stunden|Std\.)\b|Mindestdauer|Absage(frist|regel)", "Bedingung (Dauer, Absagen)"),
@@ -222,9 +223,11 @@ def pruefe_seiten(start):
 
         # Werberegeln im sichtbaren Text (Kommentare zählen nicht)
         text = re.sub(r"\s+", " ", " ".join(lp.text))
+        # Beträge der Pflegekasse sind erlaubt (Julian 06.12.2026), eigene Preise weiter nicht
+        ohne_kasse = re.sub(r"\b(131|393) Euro im (Monat|Vierteljahr)", "Betrag der Kasse", text)
         for muster, was in VERBOTEN:
-            for m in re.finditer(muster, text):
-                umfeld = text[max(0, m.start() - 40): m.end() + 40]
+            for m in re.finditer(muster, ohne_kasse):
+                umfeld = ohne_kasse[max(0, m.start() - 40): m.end() + 40]
                 melde(s, f"Werberegel ({was}): „…{umfeld.strip()}…“")
         if s == "mitarbeiten.html" and re.search(r"\b20\d\d\b", text.replace("©", "")):
             if re.search(r"(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s+20\d\d|\b20\d\d\b(?!\s*Alltagsfels)", text):
