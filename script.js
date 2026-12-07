@@ -216,7 +216,7 @@ document.querySelectorAll("form.contact-form").forEach(function (form) {
       })
       .then(function (ergebnis) {
         if (ergebnis && ergebnis.ok === true) {
-          window.location.href = new URL(form.getAttribute("data-danke") || "danke.html", window.location.href).href;
+          window.location.href = new URL(form.getAttribute("data-danke") || "danke", window.location.href).href;
         } else {
           sendenFehlgeschlagen(ergebnis && typeof ergebnis.fehler === "string" ? ergebnis.fehler : "");
         }
@@ -235,7 +235,7 @@ window.addEventListener("pageshow", function (event) {
   });
 });
 
-// Danke-Seite: Nach einer Bewerbung (danke.html?bewerbung) die passenden Schritte zeigen
+// Danke-Seite: Nach einer Bewerbung (danke?bewerbung) die passenden Schritte zeigen
 (function () {
   var kunden = document.getElementById("weiter-kunden");
   var bewerbung = document.getElementById("weiter-bewerbung");

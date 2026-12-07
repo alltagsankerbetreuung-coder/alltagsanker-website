@@ -108,7 +108,7 @@ def lies(datei):
 def ziel_datei(pfad):
     """Interner Link -> Datei im Ordner (oder None, wenn extern/kein Ziel)."""
     pfad = pfad.split("#")[0].split("?")[0]
-    if pfad in ("", "/"):
+    if pfad in ("", "/", "./", "."):
         return "index.html"
     pfad = pfad.lstrip("/")
     if os.path.isfile(os.path.join(HAUPT, pfad)):
@@ -124,7 +124,7 @@ def bloecke(html, tag):
         return ""
     b = m.group(0)
     b = b.replace(' aria-current="page"', "")
-    b = re.sub(r'(href|src)="/', r'\1="', b)
+    b = re.sub(r'(href|src)="\.?/', r'\1="', b)
     return b
 
 
