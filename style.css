@@ -1254,7 +1254,6 @@ main > section { overflow-x: clip; }
   transform: translateY(-50%);
 }
 .karte-orte .ort-bottrop { font-family: var(--titel); font-size: 1.3em; font-weight: var(--w-h3); }
-.karte-orte .ort-radius { font-weight: 400; color: var(--text-soft); }
 
 /* Fragen als aufklappbare Liste */
 .fragen-raster { row-gap: 2rem; align-items: start; }
@@ -1526,27 +1525,22 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 600; }
 .karte-orte .links { transform: translate(-100%, -50%); }
 .karte-orte .ort-bottrop { left: 41.5%; top: 50%; }
 .karte-orte .ort-kirchhellen { left: 46%; top: 30.8%; }
-.karte-orte .ort-dorsten { left: 51.8%; top: 17.6%; }
 .karte-orte .ort-gladbeck { left: 54.6%; top: 38.9%; }
-.karte-orte .ort-gelsenkirchen { left: 65.8%; top: 53.4%; transform: translate(-50%, 0); }
-.karte-orte .ort-essen { left: 58%; top: 66.1%; }
+.karte-orte .ort-gelsenkirchen { left: 65.9%; top: 49.4%; transform: translate(-50%, -100%); }
+.karte-orte .ort-essen { left: 51.7%; top: 58.9%; transform: translate(-50%, 0); }
 .karte-orte .ort-oberhausen { left: 32.8%; top: 62.8%; }
-.karte-orte .ort-dinslaken { left: 22.4%; top: 40.8%; }
 .karte-orte .ort-herne { left: 85.2%; top: 47.1%; }
-/* Kleine Karte (schmale Bildschirme, größere Schrift): Dorsten und Oberhausen so legen, dass sie im Kreis bleiben,
+/* Kleine Karte (schmale Bildschirme, größere Schrift): Oberhausen unter den Punkt legen, damit es im Kreis bleibt,
    Herne über den Punkt an den rechten Rand. Die erste Regel gilt für ältere Browser, die zweite richtet sich
    nach der Breite der Karte selbst. */
 @media (max-width: 30rem) {
-  .karte-orte .ort-dorsten { left: 47.8%; transform: translate(-100%, -50%); }
   .karte-orte .ort-oberhausen { left: 31%; top: 65.6%; transform: translate(-50%, 0); }
   .karte-orte .ort-herne { left: auto; right: 0; top: 41%; }
 }
 @container (max-width: 27rem) {
-  .karte-orte .ort-dorsten { left: 47.8%; transform: translate(-100%, -50%); }
   .karte-orte .ort-oberhausen { left: 31%; top: 65.6%; transform: translate(-50%, 0); }
   .karte-orte .ort-herne { left: auto; right: 0; top: 41%; }
 }
-.karte-orte .ort-radius { left: 46.8%; top: 78%; text-shadow: none; }
 
 
 /* ---------- 12. Unterseiten ---------- */
