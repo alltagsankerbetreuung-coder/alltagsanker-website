@@ -230,6 +230,8 @@ a:visited { color: var(--visited); text-decoration-style: dotted; }
 /* Elemente, die nur mit JavaScript funktionieren */
 .nur-js { display: none !important; }
 .js .nur-js { display: revert !important; }
+/* Textknopf mit Symbol (z. B. „Diese Seite ausdrucken“): Abstand zwischen Symbol und Text behalten */
+.js .knopf-text.nur-js { display: inline-flex !important; }
 .js .nur-js[hidden] { display: none !important; }
 
 
@@ -480,18 +482,24 @@ main > section { overflow-x: clip; }
   padding-block: 0.5rem;
 }
 .kopf.ist-klein .kopf-innen { min-height: 4rem; }
+/* Mit JavaScript liegt das Menü als eigene Fläche über der Seite: Logo, „Menü“ und Knopf
+   bleiben dann immer in einer Zeile, das Logo gibt bei Platzmangel ein wenig nach. */
+.js .kopf-innen { flex-wrap: nowrap; }
 
+/* Logo: Höhe über --logo-h, die Breite folgt aus dem Seitenverhältnis 586 : 143 */
 .kopf-logo {
+  --logo-h: 2.4rem;
   display: flex;
   align-items: center;
-  flex: none;
+  flex: 0 1 calc(var(--logo-h) * 4.098);
+  min-width: 0;
   min-height: 3rem;
   margin-right: auto;
   border-radius: 6px;
 }
-.kopf-logo img { width: auto; height: 2.4rem; }
+.kopf-logo img { width: 100%; height: auto; }
 @media (min-width: 30em) {
-  .kopf-logo img { height: 3rem; }
+  .kopf-logo { --logo-h: 3rem; }
 }
 
 /* Knopf „Menü“ (nur mit JavaScript und nur, solange die Navigation nicht passt) */
@@ -587,9 +595,10 @@ main > section { overflow-x: clip; }
 .js .menue-extra .btn { width: 100%; }
 .js .menue-extra p { margin-top: 1rem; font-size: var(--fs-klein); color: var(--text-soft); overflow-wrap: anywhere; }
 
-.btn-kopf { order: 2; padding-inline: 0.8rem; white-space: nowrap; }
+.btn-kopf { order: 2; flex: none; padding-inline: 0.8rem; white-space: nowrap; }
+.menue-knopf { flex: none; }
 @media (max-width: 23.4375em) {
-  .kopf-logo img { height: 2.1rem; }
+  .kopf-logo { --logo-h: 2.1rem; }
   .btn-kopf { font-size: 1rem; padding-inline: 0.65rem; }
 }
 @media (min-width: 30em) {
@@ -599,7 +608,7 @@ main > section { overflow-x: clip; }
 /* Volle Navigation in einer Zeile: ab 1024 px, bei größerer Schrift erst ab 1280 px */
 @media (min-width: 64em) {
   html:not(.schrift-2):not(.schrift-3) .kopf-innen { min-height: 5.5rem; gap: 1rem; flex-wrap: nowrap; }
-  html:not(.schrift-2):not(.schrift-3) .kopf-logo img { height: 3.4rem; }
+  html:not(.schrift-2):not(.schrift-3) .kopf-logo { --logo-h: 3.4rem; }
   html:not(.schrift-2):not(.schrift-3) .hauptmenue { display: block; position: static; order: 0; flex-basis: auto; margin-inline: auto; padding: 0; border: 0; background: none; overflow: visible; }
   html:not(.schrift-2):not(.schrift-3) .menue-liste { display: flex; flex-wrap: nowrap; gap: 0 clamp(0.9rem, 1.7vw, 1.9rem); align-items: center; max-width: none; }
   html:not(.schrift-2):not(.schrift-3) .menue-liste li { border: 0; }
@@ -611,7 +620,7 @@ main > section { overflow-x: clip; }
 }
 @media (min-width: 80em) {
   :is(.schrift-2, .schrift-3) .kopf-innen { min-height: 5.5rem; gap: 1rem; flex-wrap: nowrap; }
-  :is(.schrift-2, .schrift-3) .kopf-logo img { height: 3.1rem; }
+  :is(.schrift-2, .schrift-3) .kopf-logo { --logo-h: 3.1rem; }
   :is(.schrift-2, .schrift-3) .hauptmenue { display: block; position: static; order: 0; flex-basis: auto; margin-inline: auto; padding: 0; border: 0; background: none; overflow: visible; }
   :is(.schrift-2, .schrift-3) .menue-liste { display: flex; flex-wrap: nowrap; gap: 0 clamp(0.75rem, 1.3vw, 1.6rem); align-items: center; max-width: none; }
   :is(.schrift-2, .schrift-3) .menue-liste li { border: 0; }
@@ -625,9 +634,16 @@ main > section { overflow-x: clip; }
 @media (max-width: 47.99em) {
   .schrift-3 .kopf, .schrift-2 .kopf { position: relative; }
 }
-/* Größere Schrift auf dem Handy: Knopf „Erstgespräch“ steht dann im Menü, damit der Kopf einzeilig bleibt */
-@media (max-width: 29.99em) {
-  .js:is(.schrift-2, .schrift-3) .btn-kopf { display: none; }
+/* Wo der Platz für Logo, „Menü“ und Knopf nicht reicht, steht der Knopf „Erstgespräch“ nur im Menü,
+   damit der Kopf einzeilig bleibt: auf sehr schmalen Handys und bei größerer Schrift */
+@media (max-width: 21.24em) {
+  .js .btn-kopf { display: none; }
+}
+@media (max-width: 33.49em) {
+  .js.schrift-2 .btn-kopf { display: none; }
+}
+@media (max-width: 36.99em) {
+  .js.schrift-3 .btn-kopf { display: none; }
 }
 
 
@@ -685,7 +701,8 @@ main > section { overflow-x: clip; }
 
 .display {
   margin: 0 0 1.5rem;
-  font-size: var(--fs-display);
+  /* Auf schmalen Handys so groß, dass „Jemand, auf den“ in eine Zeile passt (zwei Zeilen statt drei) */
+  font-size: max(2.25rem, min(11.6vw, var(--fs-display)));
   font-weight: var(--w-leicht);
   line-height: 1.08;
   letter-spacing: -0.015em;
@@ -704,6 +721,9 @@ main > section { overflow-x: clip; }
 .h1-haupt { display: block; }
 
 .hero-lead { max-width: 34ch; }
+@media (min-width: 48em) {
+  .hero-lead { max-width: 44ch; }
+}
 
 /* Faktenzeile: Sonnenpunkt sitzt auf der ersten Zeile */
 .fakten {
@@ -714,6 +734,8 @@ main > section { overflow-x: clip; }
   list-style: none;
   color: var(--text-soft);
 }
+/* Im Hero steht die Faktenzeile als eigener Baustein zwischen Text und Bild: Den Abstand gibt das Raster */
+.hero-fakten { margin: 0; }
 .fakten li {
   display: flex;
   align-items: flex-start;
@@ -743,21 +765,44 @@ main > section { overflow-x: clip; }
   mask-image: radial-gradient(closest-side, #000 55%, transparent);
 }
 
-@media (min-width: 40em) and (max-width: 63.99em) {
-  .hero-raster { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: end; column-gap: 1.5rem; }
-  .hero-raster .hero-text { grid-column: 1 / -1; }
-  .hero-bild { grid-column: 1 / -1; width: min(100%, 28rem); margin: 0 0 -0.25rem auto; }
+/* Kleine Tablets: alles untereinander, das Bild rechts */
+@media (min-width: 40em) and (max-width: 47.99em) {
+  .hero-bild { width: min(100%, 28rem); margin: 0 0 -0.25rem auto; }
 }
+/* Tablets: Text über die ganze Breite, darunter die Fakten links neben dem Bild */
+@media (min-width: 48em) and (max-width: 63.99em) {
+  .hero-raster { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 1.5rem; }
+  .hero-raster .hero-text { grid-column: 1 / -1; }
+  .hero-fakten { grid-column: 1; align-self: end; padding-bottom: 2.75rem; }
+  .hero-bild { grid-column: 2; width: 100%; margin: 0 0 -0.25rem; }
+}
+/* Ab 1024 px: Text links, Bild rechts daneben, die Fakten als Zeile darunter.
+   So sind Überschrift, Knopf und Bild auch auf einem Laptop ohne Scrollen zu sehen. */
 @media (min-width: 64em) {
-  .hero-raster .hero-text { grid-column: 1 / span 7; padding-bottom: clamp(2.5rem, 4vw, 3.5rem); }
+  .hero { padding-top: clamp(2rem, min(5vw, 6vh), 4.5rem); }
+  .hero-raster { row-gap: clamp(1.75rem, 3vw, 2.5rem); }
+  .hero-raster .hero-text { grid-column: 1 / span 7; grid-row: 1; padding-bottom: 0.75rem; }
+  /* Überschrift: immer zwei Zeilen (6,8 % der Breite), in niedrigen Fenstern etwas kleiner */
+  .display { font-size: clamp(3.5rem, min(6.8vw, 11vh), 5.25rem); }
+  .hero-lead { max-width: none; }
   /* Das Bild darf bis in den Seitenrand ragen, aber nie aus dem Bildschirm */
   .hero-bild {
     --raus: calc(var(--gutter) * 0.75 + max(0px, (100vw - var(--breite) - 2 * var(--gutter)) / 2 - 1rem));
     grid-column: 8 / span 5;
+    grid-row: 1;
     width: calc(100% + var(--raus));
     max-width: 42rem;
-    margin: 0 calc(-1 * var(--raus)) -0.35rem 0;
+    margin: 0 calc(-1 * var(--raus)) 0 0;
     justify-self: end;
+  }
+  .hero-fakten {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem var(--spalte-gap);
+    padding-bottom: clamp(2rem, 3.6vw, 3rem);
+    font-size: 1.125rem;
+    text-wrap: balance;
   }
 }
 
@@ -817,7 +862,7 @@ main > section { overflow-x: clip; }
   line-height: 1.2;
   color: var(--navy);
 }
-.weiche-text { grid-column: 2; color: var(--text-soft); font-size: var(--fs-klein); line-height: 1.4; }
+.weiche-text { grid-column: 2; color: var(--text-soft); font-size: var(--fs-klein); line-height: 1.4; text-wrap: balance; }
 .weiche-pfeil {
   grid-column: 3;
   grid-row: 1 / span 2;
@@ -1182,20 +1227,33 @@ main > section { overflow-x: clip; }
   width: 100%;
   max-width: 36rem;
   margin: 0;
+  container-type: inline-size;
 }
 .karte img { position: relative; width: 100%; }
-.karte-orte { margin: 0; padding: 0; list-style: none; }
+/* Die Ortsnamen gehören zum Bild: Ihre Größe richtet sich nach der Breite der Karte (4,5 % davon,
+   höchstens 18 px), damit sie auf kleinen Bildschirmen und bei „Schrift größer“ nicht ineinander laufen.
+   Die erste Angabe gilt für ältere Browser, die das nicht kennen. */
+.karte-orte {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+  font-size: clamp(11px, 4.5cqw, 1.125rem);
+}
+@media (min-width: 30em) {
+  .karte-orte { font-size: 1.125rem; font-size: clamp(11px, 4.5cqw, 1.125rem); }
+}
 .karte-orte li {
   position: absolute;
   margin: 0;
-  font-size: 1.125rem;
+  font-size: 1em;
   font-weight: 600;
   line-height: 1.2;
   color: var(--navy);
   white-space: nowrap;
   transform: translateY(-50%);
 }
-.karte-orte .ort-bottrop { font-family: var(--titel); font-size: 1.5rem; font-weight: var(--w-h3); }
+.karte-orte .ort-bottrop { font-family: var(--titel); font-size: 1.3em; font-weight: var(--w-h3); }
 .karte-orte .ort-radius { font-weight: 400; color: var(--text-soft); }
 
 /* Fragen als aufklappbare Liste */
@@ -1404,7 +1462,7 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 600; }
 .fuss li { margin: 0; }
 .fuss a:is(:link, :visited) { color: var(--creme); }
 .fuss-raster li a { display: inline-flex; align-items: center; min-height: 3rem; }
-.fuss-logo { display: inline-flex; align-items: center; min-height: 3rem; border-radius: 6px; }
+.fuss-logo { display: inline-flex; align-items: center; min-height: 3rem; margin-bottom: 1rem; border-radius: 6px; }
 .fuss-logo img { width: 13.5rem; height: auto; }
 .fuss-unterzeile { margin: 0.1rem 0 1.25rem; font-family: var(--titel); font-size: 1.125rem; font-weight: var(--w-leicht); color: var(--band-text); }
 .fuss-adresse { margin-top: 1rem; }
@@ -1475,23 +1533,20 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 600; }
 .karte-orte .ort-oberhausen { left: 32.8%; top: 62.8%; }
 .karte-orte .ort-dinslaken { left: 22.4%; top: 40.8%; }
 .karte-orte .ort-herne { left: 85.2%; top: 47.1%; }
-/* Schmale Bildschirme: Namen etwas kleiner, Dorsten und Oberhausen so legen, dass sie im Kreis bleiben, Herne über den Punkt an den rechten Rand */
+/* Kleine Karte (schmale Bildschirme, größere Schrift): Dorsten und Oberhausen so legen, dass sie im Kreis bleiben,
+   Herne über den Punkt an den rechten Rand. Die erste Regel gilt für ältere Browser, die zweite richtet sich
+   nach der Breite der Karte selbst. */
 @media (max-width: 30rem) {
-  .karte-orte li { font-size: 1rem; }
-  .karte-orte .ort-bottrop { font-size: 1.3rem; }
   .karte-orte .ort-dorsten { left: 47.8%; transform: translate(-100%, -50%); }
   .karte-orte .ort-oberhausen { left: 31%; top: 65.6%; transform: translate(-50%, 0); }
   .karte-orte .ort-herne { left: auto; right: 0; top: 41%; }
 }
-@media (max-width: 22.5rem) {
-  .karte-orte li { font-size: 0.8rem; }
-  .karte-orte .ort-bottrop { font-size: 1.05rem; }
+@container (max-width: 27rem) {
+  .karte-orte .ort-dorsten { left: 47.8%; transform: translate(-100%, -50%); }
+  .karte-orte .ort-oberhausen { left: 31%; top: 65.6%; transform: translate(-50%, 0); }
+  .karte-orte .ort-herne { left: auto; right: 0; top: 41%; }
 }
 .karte-orte .ort-radius { left: 46.8%; top: 78%; text-shadow: none; }
-@media (max-width: 29.99em) {
-  .karte-orte li { font-size: 1rem; }
-  .karte-orte .ort-bottrop { font-size: 1.25rem; }
-}
 
 
 /* ---------- 12. Unterseiten ---------- */
@@ -1538,12 +1593,16 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 600; }
   border-bottom: 1px solid var(--line);
 }
 .leistung:first-child { padding-top: 0; }
-.leistung-bild img { width: min(100%, 22rem); }
+/* Die Breite steht am Rahmen, nicht am Bild: sonst rechnet der Browser in der zentrierten Spalte mit 300 px */
+.leistung-bild { width: min(100%, 26rem); }
+.leistung-bild img { width: 100%; }
 .leistung h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem); }
 .leistung .beispiel { margin-top: 1rem; color: var(--text-soft); }
 .leistung .beispiel strong { color: var(--navy); }
+/* Bild und Text im Wechsel: Der Text bekommt immer die breitere Spalte, auch wenn das Bild rechts steht */
 @media (min-width: 48em) {
   .leistung { grid-template-columns: 5fr 7fr; }
+  .leistung:nth-child(even) { grid-template-columns: 7fr 5fr; }
   .leistung:nth-child(even) .leistung-bild { order: 2; }
   .leistung-bild { justify-self: center; }
 }
@@ -1810,11 +1869,11 @@ main > section:not([class]) { padding-block: var(--folge); }
 
   .kopf-innen, .kopf-logo img { transition: min-height 0.2s ease, height 0.2s ease; }
 
-  .hero-text > * { animation: auftauchen 300ms ease-out both; }
+  .hero-text > *, .hero-fakten { animation: auftauchen 300ms ease-out both; }
+  .hero-fakten { animation-delay: 240ms; }
   .hero-text > :nth-child(2) { animation-delay: 60ms; }
   .hero-text > :nth-child(3) { animation-delay: 120ms; }
   .hero-text > :nth-child(4) { animation-delay: 180ms; }
-  .hero-text > :nth-child(5) { animation-delay: 240ms; }
 
   .kante-hero .kante-linie {
     stroke-dasharray: 1;
@@ -1852,7 +1911,8 @@ main > section:not([class]) { padding-block: var(--folge); }
 
   .kopf { position: static; border: 0; }
   .kopf-innen { min-height: 0; padding: 0 0 6mm; }
-  .kopf-logo img { height: 14mm !important; }
+  .kopf-logo { flex: none; }
+  .kopf-logo img { width: auto !important; height: 14mm !important; }
 
   h1, h2, h3, h4, .marke, .lead, .weiche-titel, .leitsatz, .leitsatz-folge, summary,
   .person-rolle, .geschichte-quelle, .heisst-titel, .fuss-unterzeile, figcaption { color: #000 !important; }
