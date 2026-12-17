@@ -224,7 +224,7 @@ def pruefe_seiten(start):
         # Werberegeln im sichtbaren Text (Kommentare zählen nicht)
         text = re.sub(r"\s+", " ", " ".join(lp.text))
         # Beträge der Pflegekasse sind erlaubt (Julian 06.12.2026), eigene Preise weiter nicht
-        ohne_kasse = re.sub(r"\b(131|393) Euro im (Monat|Vierteljahr)", "Betrag der Kasse", text)
+        ohne_kasse = re.sub(r"\b(131|393) Euro (?:im|je) (?:Monat|Vierteljahr)", "Betrag der Kasse", text)
         for muster, was in VERBOTEN:
             for m in re.finditer(muster, ohne_kasse):
                 umfeld = ohne_kasse[max(0, m.start() - 40): m.end() + 40]
