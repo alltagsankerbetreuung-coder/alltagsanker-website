@@ -225,6 +225,8 @@ def pruefe_seiten(start):
         text = re.sub(r"\s+", " ", " ".join(lp.text))
         # Beträge der Pflegekasse sind erlaubt (Julian 06.12.2026), eigene Preise weiter nicht
         ohne_kasse = re.sub(r"\b(131|393) Euro (?:im|je) (?:Monat|Vierteljahr)", "Betrag der Kasse", text)
+        # Telefonzeiten hat Julian am 18.12.2026 festgelegt; andere Wochentage oder Uhrzeiten weiter nicht
+        ohne_kasse = ohne_kasse.replace("Montag bis Freitag, 8 bis 16 Uhr", "Telefonzeiten")
         for muster, was in VERBOTEN:
             for m in re.finditer(muster, ohne_kasse):
                 umfeld = ohne_kasse[max(0, m.start() - 40): m.end() + 40]
