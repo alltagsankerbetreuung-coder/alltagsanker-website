@@ -1536,27 +1536,17 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 600; }
 .schrift-schalter button:nth-of-type(3) { font-size: 1.25rem; }
 .schrift-schalter button[aria-pressed="true"] { background: var(--creme); color: var(--navy-dark); }
 
-/* Ortsnamen der Karte: Lage in Prozent des Bildes (600 × 540), Punkte liegen nach echten Koordinaten */
+/* Ortsnamen der Karte: Lage in Prozent des Bildes (600 × 540). Die Punkte stehen in der echten Himmelsrichtung
+   von Bottrop aus, die Abstände sind verkürzt, damit alle Orte mit Namen im Kreis liegen. Die Namen sind so
+   gesetzt, dass sie auch bei der größten Schrift (kleine Karte) im Kreis bleiben und sich nicht berühren. */
 .karte-orte li { text-shadow: 0 0 2px var(--salbei), 0 0 4px var(--salbei), 0 0 6px var(--salbei); }
-.karte-orte .links { transform: translate(-100%, -50%); }
-.karte-orte .ort-bottrop { left: 41.5%; top: 50%; }
-.karte-orte .ort-kirchhellen { left: 46%; top: 30.8%; }
-.karte-orte .ort-gladbeck { left: 54.6%; top: 38.9%; }
-.karte-orte .ort-gelsenkirchen { left: 65.9%; top: 49.4%; transform: translate(-50%, -100%); }
-.karte-orte .ort-essen { left: 51.7%; top: 58.9%; transform: translate(-50%, 0); }
-.karte-orte .ort-oberhausen { left: 32.8%; top: 62.8%; }
-.karte-orte .ort-herne { left: 85.2%; top: 47.1%; }
-/* Kleine Karte (schmale Bildschirme, größere Schrift): Oberhausen unter den Punkt legen, damit es im Kreis bleibt,
-   Herne über den Punkt an den rechten Rand. Die erste Regel gilt für ältere Browser, die zweite richtet sich
-   nach der Breite der Karte selbst. */
-@media (max-width: 30rem) {
-  .karte-orte .ort-oberhausen { left: 31%; top: 65.6%; transform: translate(-50%, 0); }
-  .karte-orte .ort-herne { left: auto; right: 0; top: 41%; }
-}
-@container (max-width: 27rem) {
-  .karte-orte .ort-oberhausen { left: 31%; top: 65.6%; transform: translate(-50%, 0); }
-  .karte-orte .ort-herne { left: auto; right: 0; top: 41%; }
-}
+.karte-orte .ort-bottrop { left: 46.5%; top: 50%; transform: translate(-100%, -50%); }
+.karte-orte .ort-kirchhellen { left: 46.8%; top: 22.3%; transform: translate(-100%, -50%); }
+.karte-orte .ort-gladbeck { left: 63.4%; top: 31.8%; }
+.karte-orte .ort-gelsenkirchen { left: 72.7%; top: 57.7%; transform: translate(-50%, 0); }
+.karte-orte .ort-essen { left: 62.5%; top: 75.9%; transform: translate(-50%, 0); }
+.karte-orte .ort-oberhausen { left: 32.1%; top: 73.9%; transform: translate(-50%, 0); }
+.karte-orte .ort-herne { left: 80.6%; top: 42.7%; transform: translate(-50%, 0); }
 
 
 /* ---------- 12. Unterseiten ---------- */
