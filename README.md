@@ -27,7 +27,6 @@ Der Ablauf ist in der Anleitung für den Inhaber beschrieben. Technisch:
 
 Später:
 
-- Ab Februar 2027 die Hinweise auf den Start anpassen: Leiste oben auf allen Seiten („Neu in Bottrop: Wir starten im Januar 2027 …“), „Ab Januar 2027 …“ in `index.html` (Ablauf, Schritt 3), `kontakt.html` („So geht es weiter“) und `fragen.html` (Frage „Ab wann kann die Betreuung beginnen?“, sichtbar und im Google-Datenblock).
 - `kosten.html` nach dem Bundesrat am 18.12.2026 (Pflegereform) prüfen, „Stand“ anpassen.
 - Wirtschafts-Identifikationsnummer ins Impressum, falls vergeben. Nach der Anerkennung von einer Fachperson klären lassen, ob die Behörde ins Impressum muss. Impressum und Datenschutz von einer Fachperson prüfen lassen.
 - Stellenangebot: Wenn alle Stellen besetzt sind, „Jobs“ aus Menü und Fußbereich und die Zeile „Wir suchen Verstärkung“ auf „Über uns“ nehmen.

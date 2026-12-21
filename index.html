@@ -31,12 +31,20 @@
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Alltagsfels",
-    "description": "Seniorenbetreuung, Alltagshilfe und Haushaltshilfe (Alltagsbetreuung, Alltagsbegleitung) für ältere Menschen in Bottrop und Umgebung: Gladbeck, Oberhausen, Gelsenkirchen, Herne und Essen-Nord. Von der Stadt Bottrop anerkanntes Angebot zur Unterstützung im Alltag. Ab Pflegegrad 2 über die Pflegekasse oder privat.",
+    "description": "Seniorenbetreuung, Alltagshilfe und Haushaltshilfe (Alltagsbetreuung, Alltagsbegleitung) für ältere Menschen in Bottrop und Umgebung: Gladbeck, Oberhausen, Gelsenkirchen, Herne und Essen-Nord. Von der Stadt Bottrop anerkanntes Angebot zur Unterstützung im Alltag. Bezahlung über die Pflegekasse oder privat.",
     "url": "https://alltagsfels.de/",
     "logo": "https://alltagsfels.de/images/icon-512.png",
     "image": "https://alltagsfels.de/images/vorschau.png",
     "email": "info@alltagsfels.de",
     "telephone": "+4920417230741",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "08:00",
+        "closes": "16:00"
+      }
+    ],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Batenbrockstraße 66",
@@ -91,7 +99,7 @@
     <div class="container raster hero-raster">
       <div class="hero-text">
         <h1 class="display" id="hero-titel"><span class="dachzeile">Seniorenbetreuung und Haushaltshilfe in Bottrop und Umgebung</span> <span class="h1-haupt">Jemand, auf&nbsp;den <em class="akzent">Verlass</em> ist.</span></h1>
-        <p class="lead hero-lead">Wir sind Alltagshelfer und Haushaltshilfe für ältere Menschen in Bottrop und Umgebung. Wir kommen zu festen Zeiten, machen die Dinge gemeinsam mit Ihnen und haben eine examinierte Pflegefachkraft im Team.</p>
+        <p class="lead hero-lead">Wir sind Alltagshelfer und Haushaltshilfe: Wir kommen zu festen Zeiten zu Ihnen nach Hause, machen die Dinge gemeinsam mit Ihnen und haben eine examinierte Pflegefachkraft im Team.</p>
         <div class="knopf-reihe">
           <a class="btn" href="kontakt">Kostenloses Erstgespräch anfragen <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#i-pfeil"/></svg></a>
           <a class="pfeil-link" href="kontakt#rueckruf">Lieber zurückrufen lassen <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#i-pfeil"/></svg></a>
@@ -100,7 +108,7 @@
       </div>
       <ul class="fakten hero-fakten">
         <li>Von der Stadt Bottrop anerkannt</li>
-        <li>Ab Pflegegrad 2 über die Pflegekasse oder privat</li>
+        <li>Über die Pflegekasse oder privat</li>
         <li>Auch bei Demenz</li>
         <li>Erstgespräch bei Ihnen zu Hause: kostenlos</li>
       </ul>
@@ -193,7 +201,7 @@
         <li>
           <article class="kachel">
             <h3>Wir kümmern uns um die Abrechnung.</h3>
-            <p>Unser Angebot ist von der Stadt Bottrop anerkannt. Ab Pflegegrad 2 rechnen wir auf Wunsch direkt mit Ihrer Pflegekasse ab.</p>
+            <p>Unser Angebot ist von der Stadt Bottrop anerkannt. Deshalb rechnen wir auf Wunsch direkt mit Ihrer Pflegekasse ab.</p>
             <div class="heisst"><p class="heisst-titel">Das heißt für Sie:</p><p>Weniger Papierkram. Und Sie behalten den Überblick.</p></div>
           </article>
         </li>
@@ -356,17 +364,17 @@
     </div>
   </section>
 
-  <!-- Wer bezahlt die Betreuung? -->
+  <!-- Wer bezahlt Betreuung und Haushaltshilfe? -->
   <section class="folge flaeche-sand" id="kosten" aria-labelledby="kosten-titel">
     <div class="container">
       <div class="kopf-block">
-        <h2 id="kosten-titel">Wer bezahlt die Betreuung?</h2>
+        <h2 id="kosten-titel">Wer bezahlt Betreuung und Haushaltshilfe?</h2>
         <p>Es gibt zwei Wege. Wir erklären Ihnen beide in Ruhe.</p>
       </div>
       <ul class="zwei-wege">
         <li>
-          <h3>Mit Pflegegrad 2 oder höher</h3>
-          <p>Unser Angebot ist von der Stadt Bottrop anerkannt. Deshalb rechnen wir auf Wunsch direkt mit Ihrer Pflegekasse ab, zum Beispiel über den Entlastungsbetrag. Bevor Sie etwas unterschreiben, erklären wir Ihnen, welche Leistung der Pflegekasse wir dafür nutzen.</p>
+          <h3>Mit Pflegegrad</h3>
+          <p>Unser Angebot ist von der Stadt Bottrop anerkannt. Deshalb rechnen wir auf Wunsch direkt mit Ihrer Pflegekasse ab, zum Beispiel über den Entlastungsbetrag. Bei Pflegegrad&nbsp;1 geht das nur noch, wenn Sie ihn schon <span class="zahl">2026</span> hatten. Bevor Sie etwas unterschreiben, erklären wir Ihnen, welche Leistung der Pflegekasse wir dafür nutzen.</p>
         </li>
         <li>
           <h3>Ohne Pflegegrad</h3>
@@ -416,20 +424,20 @@
       </div>
 
       <div class="raster einsatz" id="einsatzgebiet">
+        <h3 class="einsatz-titel">Hier sind wir für Sie da</h3>
         <figure class="karte">
           <img src="images/karte.svg" alt="Karte des Einsatzgebiets: Bottrop mit Kirchhellen in der Mitte, darum Gladbeck im Nordosten, Gelsenkirchen im Osten, Herne weiter östlich, Essen-Nord im Südosten und Oberhausen im Südwesten." width="600" height="540" loading="lazy" />
           <ul class="karte-orte" aria-hidden="true">
-            <li class="ort-bottrop links">Bottrop</li>
+            <li class="ort-bottrop">Bottrop</li>
             <li class="ort-kirchhellen">Kirchhellen</li>
             <li class="ort-gladbeck">Gladbeck</li>
             <li class="ort-gelsenkirchen">Gelsenkirchen</li>
             <li class="ort-herne">Herne</li>
             <li class="ort-essen">Essen-Nord</li>
-            <li class="ort-oberhausen links">Oberhausen</li>
+            <li class="ort-oberhausen">Oberhausen</li>
           </ul>
         </figure>
         <div class="einsatz-text">
-          <h3>Hier sind wir für Sie da</h3>
           <p>Wir kommen zu Ihnen nach Hause: in Bottrop mit Kirchhellen und nach Gladbeck, Oberhausen, Gelsenkirchen, Herne und Essen-Nord.</p>
           <p>Mehr zu unserer Arbeit in <a href="seniorenbetreuung-kirchhellen">Kirchhellen</a>, <a href="seniorenbetreuung-gladbeck">Gladbeck</a>, <a href="seniorenbetreuung-oberhausen">Oberhausen</a>, <a href="seniorenbetreuung-gelsenkirchen-buer">Gelsenkirchen-Buer</a> und im <a href="seniorenbetreuung-essen-nord">Essener Norden</a>.</p>
           <p>Ihr Ort ist nicht dabei? Fragen Sie uns einfach.</p>
@@ -457,7 +465,7 @@
         </details>
         <details>
           <summary>Wer bezahlt: die Pflegekasse oder ich?</summary>
-          <div class="antwort"><p>Ab Pflegegrad 2 rechnen wir auf Wunsch direkt mit Ihrer Pflegekasse ab. Ohne Pflegegrad bezahlen Sie privat per Rechnung. Unsere Preise nennen wir Ihnen persönlich im kostenlosen Erstgespräch. <a href="kosten">Mehr zu Kosten und Pflegekasse</a></p></div>
+          <div class="antwort"><p>Mit Pflegegrad rechnen wir auf Wunsch direkt mit Ihrer Pflegekasse ab. Bei Pflegegrad&nbsp;1 geht das nur noch, wenn Sie ihn schon <span class="zahl">2026</span> hatten. Ohne Pflegegrad bezahlen Sie privat per Rechnung. Unsere Preise nennen wir Ihnen persönlich im kostenlosen Erstgespräch. <a href="kosten">Mehr zu Kosten und Pflegekasse</a></p></div>
         </details>
         <details>
           <summary>Können Sie auch Menschen mit Demenz begleiten?</summary>
@@ -477,12 +485,12 @@
       <div class="fachstellen">
         <h2 id="fachstellen-titel">Für Pflegedienste, Praxen und Beratungsstellen</h2>
         <div class="fachstellen-text">
-          <p>Wir ergänzen die Pflege im Alltag: Gesellschaft, Begleitung zu Terminen, gemeinsame Hilfe im Haushalt. Pflege und Medikamente übernehmen wir nicht. Unser Angebot zur Unterstützung im Alltag ist von der Stadt Bottrop anerkannt. Ab Pflegegrad 2 rechnen wir über die Pflegekasse ab, zum Beispiel über den Entlastungsbetrag, ohne Pflegegrad privat.</p>
+          <p>Wir ergänzen die Pflege im Alltag: Gesellschaft, Begleitung zu Terminen, gemeinsame Hilfe im Haushalt. Pflege und Medikamente übernehmen wir nicht. Unser Angebot zur Unterstützung im Alltag ist von der Stadt Bottrop anerkannt. Mit Pflegegrad rechnen wir über die Pflegekasse ab, zum Beispiel über den Entlastungsbetrag (bei Pflegegrad&nbsp;1 nur, wenn er schon <span class="zahl">2026</span> bestand), ohne Pflegegrad privat.</p>
           <p>Schreiben Sie uns, wir schicken Ihnen gern unser Infoblatt.</p>
           <ul class="link-liste">
             <li><a class="pfeil-link" href="kontakt">Infoblatt anfragen <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#i-pfeil"/></svg></a></li>
             <li>E-Mail: <a class="mail-link" href="mailto:info@alltagsfels.de">info@alltagsfels.de</a></li>
-            <li>Telefon: <a class="tel-link" href="tel:+4920417230741">02041 7230741</a></li>
+            <li>Telefon: <a class="tel-link" href="tel:+4920417230741">02041 7230741</a> (Montag bis Freitag, 8&nbsp;bis&nbsp;16&nbsp;Uhr)</li>
           </ul>
         </div>
       </div>
@@ -516,7 +524,7 @@
       <div class="fuss-marke">
         <a class="fuss-logo" href="./"><img src="images/logo-kurz-hell.svg" alt="Alltagsfels, zur Startseite" width="328" height="94" loading="lazy" /></a>
         <p>Alltagsbetreuung in Bottrop und Umgebung: Gladbeck, Oberhausen, Gelsenkirchen, Herne und Essen-Nord.</p>
-        <address class="fuss-adresse">Alltagsfels<br />Batenbrockstraße 66<br />46238 Bottrop<br /><a href="mailto:info@alltagsfels.de">info@alltagsfels.de</a><br /><a href="tel:+4920417230741">02041 7230741</a></address>
+        <address class="fuss-adresse">Alltagsfels<br />Batenbrockstraße 66<br />46238 Bottrop<br /><a href="mailto:info@alltagsfels.de">info@alltagsfels.de</a><br /><a href="tel:+4920417230741">02041 7230741</a><br />Telefonzeiten: Montag bis Freitag, 8&nbsp;bis&nbsp;16&nbsp;Uhr</address>
       </div>
       <div>
         <h2>Für Sie und Ihre Familie</h2>
