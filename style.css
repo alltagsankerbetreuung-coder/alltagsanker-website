@@ -765,17 +765,18 @@ main > section { overflow-x: clip; }
   mask-image: radial-gradient(closest-side, #000 55%, transparent);
 }
 
-/* Handys: Das Bild steht gleich unter der Überschrift, danach folgen Text, Knopf und Fakten.
+/* Handys: Das Bild steht gleich unter der Überschrift, gleich darunter die Telefonnummer
+   (noch auf dem ersten Bildschirm), danach folgen Text, Knopf und Fakten.
    Dafür gibt .hero-text seine Kinder an das Raster ab; die Reihenfolge im Quelltext bleibt gleich. */
 @media screen and (max-width: 39.99em) {
   .hero-raster { row-gap: 0; }
   .hero-raster .hero-text { display: contents; }
   .hero-raster .hero-text > * { position: relative; z-index: 1; }
   .hero-raster .display { order: 1; margin-bottom: 1.25rem; }
-  .hero-raster .hero-bild { order: 2; margin-bottom: 1.5rem; }
-  .hero-raster .hero-lead { order: 3; margin-bottom: 0; }
-  .hero-raster .knopf-reihe { order: 4; margin-top: 1.5rem; }
-  .hero-raster .hero-anruf { order: 5; }
+  .hero-raster .hero-bild { order: 2; margin-bottom: 1rem; }
+  .hero-raster .hero-anruf { order: 3; margin: 0 0 1.25rem; }
+  .hero-raster .hero-lead { order: 4; margin-bottom: 0; }
+  .hero-raster .knopf-reihe { order: 5; margin-top: 1.5rem; }
   .hero-raster .hero-fakten { order: 6; margin-top: 2rem; padding-bottom: 2.5rem; }
 }
 /* Kleine Tablets: alles untereinander, das Bild rechts */
