@@ -228,6 +228,13 @@ def pruefe_seiten(start):
         # Seite „Entlastungsbetrag“: Fristen-Übersicht und Rechner nennen den Betrag der Kasse ohne „je Vierteljahr“ dahinter
         if s == "entlastungsbetrag.html":
             ohne_kasse = re.sub(r"\b393 Euro nutzbar bis|Wie viel Euro haben Sie 2026 etwa genutzt", "Betrag der Kasse", ohne_kasse)
+            # Abschnitt „Das Geld reicht nicht?“: Beträge aus dem Gesetz je Pflegegrad (2027), nur genau so
+            ohne_kasse = re.sub(
+                r"\b(318,40 Euro Vom Pflegegeld bleiben 208,20 statt 347|598,80 Euro Vom Pflegegeld bleiben 359,40 statt 599|"
+                r"743,60 Euro Vom Pflegegeld bleiben 480 statt 800|919,60 Euro Vom Pflegegeld bleiben 594 statt 990) Euro"
+                r"|Für 100 Euro Hilfe bekommen Sie etwa 40 bis 44 Euro weniger Pflegegeld", "Betrag der Kasse", ohne_kasse)
+        # Steuerermäßigung (Einkommensteuergesetz § 35a), kein eigener Preis
+        ohne_kasse = ohne_kasse.replace("höchstens 4.000 Euro im Jahr", "Betrag aus dem Steuergesetz")
         # Telefonzeiten hat Julian am 18.12.2026 festgelegt; andere Wochentage oder Uhrzeiten weiter nicht
         ohne_kasse = ohne_kasse.replace("Montag bis Freitag, 8 bis 16 Uhr", "Telefonzeiten")
         for muster, was in VERBOTEN:

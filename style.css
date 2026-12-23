@@ -1747,6 +1747,8 @@ html:not(.js) .rechner-abschnitt { display: none; }
   border-top: 6px solid var(--sonne);
   background: var(--weiss);
 }
+.fristen + p { margin-top: 1.25rem; }
+.fristen ~ h3 { margin-top: 2.5rem; }
 .frist-rest { border-top-color: var(--navy); background: var(--salbei); }
 .frist-betrag { font-size: var(--fs-h3); font-weight: var(--w-h3); line-height: 1.2; color: var(--navy); }
 @media (min-width: 40em) {
@@ -2049,6 +2051,8 @@ main > section:not([class]) { padding-block: var(--folge); }
   .rechner-ergebnis, .frist { break-inside: avoid; border: 1px solid #999 !important; background: #fff !important; }
   .frist-betrag, .ergebnis-satz { color: #000; font-size: 14pt; }
   .fristen { grid-template-columns: repeat(2, minmax(0, 1fr)); break-inside: avoid; }
+  /* Überschrift und Inhalt auf derselben Seite halten */
+  [aria-labelledby="wofuer-titel"] { break-inside: avoid; }
 
   /* Nur einen Abschnitt drucken (z. B. „Für Angehörige“): Rest ausblenden, Kontakt bleibt */
   html.druck-teil main > :not(.druck-ziel), html.druck-teil .fuss-logo { display: none !important; }
