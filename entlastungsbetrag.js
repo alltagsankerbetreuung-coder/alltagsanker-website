@@ -14,11 +14,6 @@
     return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
   }
 
-  // Was mit einer Frist zu tun hat, verschwindet nach dem letzten Tag von selbst (data-bis="2027-06-30")
-  document.querySelectorAll("[data-bis]").forEach(function (el) {
-    if (tagHeute() > Number(el.getAttribute("data-bis").replace(/-/g, ""))) el.hidden = true;
-  });
-
   // Vierteljahr eines Tages: erster Monat, Name und letzter Tag
   function vierteljahr(tag) {
     var jahr = Math.floor(tag / 10000);
@@ -44,7 +39,7 @@
     return Number(t.replace(",", "."));
   }
 
-  // Der Rechner. angaben: { grad, seit, monat, genutzt, betrag }. Ergebnis: { titel, zeilen, saetze, link }
+  // Der Rechner. angaben: { grad, seit, monat, genutzt, betrag }. Ergebnis: { titel, zeilen, saetze, link }, link = Verweis zur Seite „Pflegegrad beantragen“
   function rechne(angaben, heute) {
     var satz = [];
     if (angaben.grad === "kein") {
@@ -55,7 +50,8 @@
           "Den Pflegegrad beantragen Sie bei Ihrer Pflegekasse. Ein Anruf genügt für den Anfang.",
           "Warten Sie nicht: Geld gibt es frühestens ab dem Monat, in dem Ihr Antrag bei der Pflegekasse ankommt.",
           "Auf Wunsch helfen wir beim Antrag. Bis dahin können Sie unsere Betreuung selbst bezahlen."
-        ]
+        ],
+        link: "So beantragen Sie einen Pflegegrad"
       };
     }
     if (angaben.grad === "1" && angaben.seit === "2027") {
@@ -65,7 +61,8 @@
         saetze: [
           "Unsere Betreuung können Sie selbst bezahlen.",
           "Wird es schlechter? Dann können Sie einen höheren Pflegegrad beantragen. Damit gibt es bis zu " + euro(VIERTELJAHR) + " je Vierteljahr."
-        ]
+        ],
+        link: "So beantragen Sie einen Pflegegrad"
       };
     }
     if (angaben.grad === "1" && heute > 20280630) {
@@ -189,6 +186,13 @@
       ziel.appendChild(liste);
     }
     ergebnis.saetze.forEach(function (s) { ziel.appendChild(absatz(s)); });
+    if (ergebnis.link) {
+      var weg = absatz(""), verweis = document.createElement("a");
+      verweis.href = "pflegegrad-beantragen";
+      verweis.textContent = ergebnis.link;
+      weg.appendChild(verweis);
+      ziel.appendChild(weg);
+    }
     kasten.hidden = false;
     abschnitt.classList.add("hat-ergebnis");
     document.getElementById("ergebnis-titel").focus({ preventScroll: true });

@@ -1,6 +1,6 @@
 // Alltagsfels – kleine Helfer für alle Seiten.
 // Alle Inhalte sind auch ohne JavaScript sichtbar. Dieses Skript ergänzt nur
-// Menü, Schriftgröße, Drucken und die Formular-Anzeige.
+// Menü, Schriftgröße, Drucken, Text kopieren und die Formular-Anzeige.
 
 // Zeichen für die Sicherung im Kopf der Seiten: Skript ist geladen
 window.alltagsfelsBereit = true;
@@ -8,6 +8,13 @@ window.alltagsfelsBereit = true;
 // Aktuelles Jahr im Fußbereich
 document.querySelectorAll(".year").forEach(function (el) {
   el.textContent = new Date().getFullYear();
+});
+
+// Was mit einer Frist zu tun hat, verschwindet nach dem letzten Tag von selbst (data-bis="2027-06-30")
+document.querySelectorAll("[data-bis]").forEach(function (el) {
+  var heute = new Date();
+  var tag = heute.getFullYear() * 10000 + (heute.getMonth() + 1) * 100 + heute.getDate();
+  if (tag > Number(el.getAttribute("data-bis").replace(/-/g, ""))) el.hidden = true;
 });
 
 // Menü auf- und zuklappen (solange die volle Navigation nicht in eine Zeile passt)
@@ -106,6 +113,7 @@ function druckTeilAufheben() {
 }
 document.querySelectorAll("[data-drucken]").forEach(function (knopf) {
   knopf.addEventListener("click", function () {
+    druckTeilAufheben();
     var id = knopf.getAttribute("data-drucken");
     var abschnitt = id ? document.getElementById(id) : null;
     if (abschnitt) {
@@ -119,6 +127,23 @@ document.querySelectorAll("[data-drucken]").forEach(function (knopf) {
   });
 });
 window.addEventListener("afterprint", druckTeilAufheben);
+
+// „Text kopieren“: data-kopieren="id" legt den Text dieses Kastens in die Zwischenablage
+document.querySelectorAll("[data-kopieren]").forEach(function (knopf) {
+  var quelle = document.getElementById(knopf.getAttribute("data-kopieren"));
+  var meldung = knopf.closest("section").querySelector(".kopiert");
+  if (!quelle || !meldung || !navigator.clipboard) {
+    knopf.hidden = true;
+    return;
+  }
+  knopf.addEventListener("click", function () {
+    navigator.clipboard.writeText(quelle.innerText.trim()).then(function () {
+      meldung.textContent = "Kopiert. Fügen Sie den Text jetzt in Ihren Brief oder Ihre E-Mail ein.";
+    }, function () {
+      meldung.textContent = "Das hat nicht geklappt. Bitte markieren Sie den Text und kopieren Sie ihn selbst.";
+    });
+  });
+});
 
 // Direkter Verweis auf eine Frage, zum Beispiel fragen#steuer: Antwort gleich aufklappen
 function frageAufklappen() {

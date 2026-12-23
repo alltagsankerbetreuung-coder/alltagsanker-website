@@ -975,6 +975,10 @@ main > section { overflow-x: clip; }
   .leistungen-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 64em) {
+  html:not(.schrift-2):not(.schrift-3) .leistungen-liste { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* Mit größerer Schrift passen vier Spalten erst auf breitere Bildschirme */
+@media (min-width: 80em) {
   .leistungen-liste { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .leistungen-liste li { margin: 0; }
@@ -1683,9 +1687,9 @@ ul.crosses li::after {
 .nummern h3 { margin: 0 0 0.25rem; font-size: 1.375rem; }
 .nummern p { margin: 0; }
 
-/* Entlastungsbetrag: Das lange erste Wort der Überschrift passt auch auf ein schmales Handy */
+/* Lange Wörter in der Überschrift („Seniorenbetreuung“, „Entlastungsbetrag“) passen auch auf ein schmales Handy, in jeder Schriftgröße */
 @media screen and (max-width: 29.99em) {
-  .seiten-kopf h1.h1-lang { font-size: min(var(--fs-h1), 10vw); }
+  .seiten-kopf h1 { font-size: min(var(--fs-h1), 10vw); }
 }
 
 /* Entlastungsbetrag: Rechner. Ohne JavaScript steht alles im Text, der Rechner fehlt dann ganz. */
@@ -1757,9 +1761,48 @@ html:not(.js) .rechner-abschnitt { display: none; }
   .frist-rest { grid-column: 1 / span 2; }
   .frist-rest + .frist { grid-column: 1; }
 }
-@media (min-width: 64em) {
+@media screen and (min-width: 64em) {
+  html:not(.schrift-2):not(.schrift-3) .fristen { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 80em) {
   .fristen { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* Pflegegrad beantragen: Mustertext wie ein Brief, mit Linien zum Ausfüllen */
+.muster {
+  max-width: 44rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 2px solid var(--navy);
+  border-radius: var(--radius);
+  background: var(--weiss);
+}
+.zeile { display: flex; align-items: baseline; gap: 0.4em; }
+.luecke { flex: 1; height: 1.4em; border-bottom: 1px solid var(--field); }
+.muster-wege { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; margin: 1.25rem 0 0; max-width: none; }
+.muster-wege a.knopf-text:is(:link, :visited) { color: var(--navy); text-decoration-style: solid; }
+.kopiert { margin: 0; font-weight: 600; color: var(--navy); }
+.kopiert:not(:empty) { margin-top: 0.75rem; }
+
+/* Pflege-Tagebuch: am Handy stehen die drei Angaben untereinander, sonst als Tabelle */
+.nur-tagebuch { display: none; }
+.tagebuch { width: 100%; max-width: 52rem; border-collapse: collapse; background: var(--weiss); }
+.tagebuch th, .tagebuch td { padding: 0.6rem 0.75rem; border: 1px solid var(--field); text-align: left; vertical-align: top; }
+.tagebuch th { background: var(--sand); font-weight: 600; color: var(--navy); }
+.tagebuch :is(th, td):first-child { width: 28%; }
+.tagebuch :is(th, td):last-child { width: 28%; }
+@media screen and (max-width: 39.99em) {
+  .tagebuch, .tagebuch tbody:not(.nur-tagebuch), .tagebuch tr, .tagebuch td { display: block; }
+  .tagebuch thead { display: none; }
+  .tagebuch tr { padding: 0.75rem 1rem; border: 1px solid var(--field); border-bottom: 0; }
+  .tagebuch tbody:not(.nur-tagebuch) tr:last-child { border-bottom: 1px solid var(--field); }
+  .tagebuch td, .tagebuch :is(th, td):first-child, .tagebuch :is(th, td):last-child { width: auto; padding: 0; border: 0; }
+  .tagebuch td:first-child { font-weight: 600; color: var(--navy); }
+  .tagebuch td:last-child { color: var(--text-soft); }
+}
+
+/* Beratungsstellen: eine Karte je Stadt */
+.stellen .tel-link { font-weight: 600; }
+.stellen-fuss { margin-top: 2rem; }
 
 /* Zeile mit Einsatzgebiet und Link */
 .region-zeile {
@@ -2023,6 +2066,10 @@ main > section:not([class]) { padding-block: var(--folge); }
     border-color: #999 !important;
   }
   h2, h3, .marke, .kopf-block { break-after: avoid; }
+  .kopf-block { margin-bottom: 5mm; }
+  .seiten-kopf .seiten-kopf-text { padding-bottom: 0; }
+  .nummern li { padding-block: 2mm; }
+  .spalten h2, .spalten h3 { font-size: 14pt; }
 
   /* Kreuze als Linie, weil Browser farbige Flächen meist nicht drucken */
   ul.crosses li::before, ul.crosses li::after { height: 0; border: 0; border-top: 2px solid #000; background: none; }
@@ -2033,7 +2080,7 @@ main > section:not([class]) { padding-block: var(--folge); }
   .fragen-liste summary::before, .fragen-liste summary::after,
   .faq-group summary::before, .faq-group summary::after { display: none; }
 
-  .fuss { margin-top: 0; border-top: 1px solid #000 !important; }
+  .fuss { margin-top: 0; border-top: 1px solid #000 !important; break-inside: avoid; }
   .fuss-raster { display: block; padding-block: 4mm 0 !important; }
   /* Kontakt platzsparend: links Logo und Orte, rechts die Anschrift */
   .fuss-marke { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10mm; align-content: start; }
@@ -2053,6 +2100,25 @@ main > section:not([class]) { padding-block: var(--folge); }
   .fristen { grid-template-columns: repeat(2, minmax(0, 1fr)); break-inside: avoid; }
   /* Überschrift und Inhalt auf derselben Seite halten */
   [aria-labelledby="wofuer-titel"] { break-inside: avoid; }
+
+  /* Pflegegrad beantragen: Den Mustertext als Brief drucken, ohne unseren Kopf und Fuß. Das Tagebuch bekommt leere Zeilen und füllt ein Blatt. */
+  .muster { max-width: none; padding: 0; border: 0; break-inside: avoid; }
+  .luecke { height: 6mm; border-color: #000; }
+  html:not(.druck-teil) .muster p { margin-bottom: 2mm; }
+  html.druck-teil .luecke { height: 9mm; }
+  .tagebuch { max-width: none; }
+  .tagebuch th { background: #fff; color: #000; }
+  .tagebuch th, .tagebuch td { border-color: #000; }
+  .tagebuch tr { break-inside: avoid; }
+  .stellen { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5mm; }
+  .stellen > li { break-inside: avoid; }
+  html.druck-teil .nur-tagebuch td { height: 10mm; }
+  html.druck-teil .tagebuch tr.nur-bild { display: none; }
+  html.druck-teil p.nur-tagebuch { display: block; }
+  .tagebuch + p.nur-tagebuch { margin-top: 3mm; }
+  html.druck-teil tbody.nur-tagebuch { display: table-row-group; }
+  html.druck-teil:has(.druck-brief.druck-ziel) .kopf, html.druck-teil:has(.druck-blatt.druck-ziel) .fuss,
+  .druck-brief.druck-ziel :is(.kopf-block, .note, .kopiert) { display: none !important; }
 
   /* Nur einen Abschnitt drucken (z. B. „Für Angehörige“): Rest ausblenden, Kontakt bleibt */
   html.druck-teil main > :not(.druck-ziel), html.druck-teil .fuss-logo { display: none !important; }

@@ -29,6 +29,7 @@ Später:
 
 - Nach dem 30.06.2027: Sätze zum Geld aus 2026 aus `kosten.html` und `entlastungsbetrag.html` nehmen (auf der zweiten Seite sind sie ab dann schon unsichtbar) und die Frage „Haben Sie … 2026 schon genutzt?“ samt Rechenweg aus dem Rechner entfernen.
 - Zum Jahreswechsel 2027/2028: Beträge und Fristen in `entlastungsbetrag.html` und `entlastungsbetrag.js` für 2028 prüfen, Titel und „Stand“ anpassen, dazu die Leiste „Neu ab 2027“ oben auf der Startseite. Pflegegrad 1 endet am 30.06.2028.
+- Einmal im Jahr und nach jedem Hinweis: Anschriften und Telefonnummern der Beratungsstellen in `pflegegrad-beantragen.html` prüfen, „Stand“ anpassen. Nach dem 30.04.2027 können die zwei Sätze zur längeren Wartezeit ganz weg (sie sind ab dann schon unsichtbar).
 - Wirtschafts-Identifikationsnummer ins Impressum, falls vergeben. Nach der Anerkennung von einer Fachperson klären lassen, ob die Behörde ins Impressum muss. Impressum und Datenschutz von einer Fachperson prüfen lassen.
 - Stellenangebot: Wenn alle Stellen besetzt sind, „Jobs“ aus Menü und Fußbereich und die Zeile „Wir suchen Verstärkung“ auf „Über uns“ nehmen.
 
@@ -36,13 +37,15 @@ Später:
 
 - `index.html`: Startseite (mit Einsatzgebiet und Google-Datenblock)
 - `leistungen.html`, `ueber-uns.html`, `kosten.html` (Rechtsstand regelmäßig prüfen), `fragen.html` (mit Google-Datenblock der Fragen)
-- `entlastungsbetrag.html` mit `entlastungsbetrag.js`: Fristen und Rechner zum Entlastungsbetrag. Der Rechner rechnet nur im Browser, nichts wird gesendet oder gespeichert. Alles mit `data-bis="JJJJ-MM-TT"` verschwindet nach diesem Tag von selbst
+- `entlastungsbetrag.html` mit `entlastungsbetrag.js`: Fristen und Rechner zum Entlastungsbetrag. Der Rechner rechnet nur im Browser, nichts wird gesendet oder gespeichert
+- `pflegegrad-beantragen.html`: Schritte, Mustertext (als E-Mail öffnen, kopieren, als Brief drucken), Pflege-Tagebuch zum Ausdrucken und Beratungsstellen in unseren Städten
+- Auf jeder Seite: Was `data-bis="JJJJ-MM-TT"` trägt, verschwindet nach diesem Tag von selbst (`script.js`)
 - `kontakt.html`: Kontaktformular; `mitarbeiten.html`: Stellenangebot mit Bewerbungsformular (als „Jobs“ verlinkt)
 - `danke.html`: nach dem Absenden (`danke.html?bewerbung` zeigt die Schritte für Bewerber)
 - `impressum.html`, `datenschutz.html`, `404.html`
 - `style.css`: Gestaltung (Farben, Schriften, Abstände, Druckansicht)
 - `kopf.js`: im Kopf jeder Seite, setzt die gespeicherte Schriftgröße vor dem Anzeigen (keine Sprünge)
-- `script.js`: Menü, „Schrift größer“, Drucken, Formulare (Prüfung „Telefon oder E-Mail“, Senden, Fehlerkasten), Jahreszahl
+- `script.js`: Menü, „Schrift größer“, Drucken (`data-drucken="id"` druckt nur diesen Abschnitt, mit der Klasse `druck-blatt` ohne Fuß, mit `druck-brief` auch ohne Kopf), „Text kopieren“ (`data-kopieren="id"`), Angaben mit Ablauftag, Formulare (Prüfung „Telefon oder E-Mail“, Senden, Fehlerkasten), Jahreszahl
 - `fonts/`: Atkinson Hyperlegible Next (Text und Überschriften) und die Ziffern 0–9 aus Inter (Null ohne Strich), lokal
 - `images/`: Logo (`logo-kurz.svg` im Kopf, `logo-kurz-hell.svg` im Fuß, `fels-sonne.svg` Bildzeichen, `logo.svg` für Druckvorlagen), Zeichnungen (Quelltext in `zeichnungen/`), `icons.svg`, `vorschau.png` (1200 × 630 für WhatsApp und E-Mail), App-Symbole
 - `sitemap.xml`, `robots.txt`, `site.webmanifest`, `favicon.ico`, `apple-touch-icon.png`
