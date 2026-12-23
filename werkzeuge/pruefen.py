@@ -225,6 +225,9 @@ def pruefe_seiten(start):
         text = re.sub(r"\s+", " ", " ".join(lp.text))
         # Beträge der Pflegekasse sind erlaubt (Julian 06.12.2026), eigene Preise weiter nicht
         ohne_kasse = re.sub(r"\b(131|393) Euro (?:im|je) (?:Monat|Vierteljahr)", "Betrag der Kasse", text)
+        # Seite „Entlastungsbetrag“: Fristen-Übersicht und Rechner nennen den Betrag der Kasse ohne „je Vierteljahr“ dahinter
+        if s == "entlastungsbetrag.html":
+            ohne_kasse = re.sub(r"\b393 Euro nutzbar bis|Wie viel Euro haben Sie 2026 etwa genutzt", "Betrag der Kasse", ohne_kasse)
         # Telefonzeiten hat Julian am 18.12.2026 festgelegt; andere Wochentage oder Uhrzeiten weiter nicht
         ohne_kasse = ohne_kasse.replace("Montag bis Freitag, 8 bis 16 Uhr", "Telefonzeiten")
         for muster, was in VERBOTEN:

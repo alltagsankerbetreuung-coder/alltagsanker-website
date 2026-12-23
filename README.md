@@ -27,7 +27,8 @@ Der Ablauf ist in der Anleitung für den Inhaber beschrieben. Technisch:
 
 Später:
 
-- `kosten.html` nach dem Bundesrat am 18.12.2026 (Pflegereform) prüfen, „Stand“ anpassen.
+- Nach dem 30.06.2027: Sätze zum Geld aus 2026 aus `kosten.html` und `entlastungsbetrag.html` nehmen (auf der zweiten Seite sind sie ab dann schon unsichtbar) und die Frage „Haben Sie … 2026 schon genutzt?“ samt Rechenweg aus dem Rechner entfernen.
+- Zum Jahreswechsel 2027/2028: Beträge und Fristen in `entlastungsbetrag.html` und `entlastungsbetrag.js` für 2028 prüfen, Titel und „Stand“ anpassen. Pflegegrad 1 endet am 30.06.2028.
 - Wirtschafts-Identifikationsnummer ins Impressum, falls vergeben. Nach der Anerkennung von einer Fachperson klären lassen, ob die Behörde ins Impressum muss. Impressum und Datenschutz von einer Fachperson prüfen lassen.
 - Stellenangebot: Wenn alle Stellen besetzt sind, „Jobs“ aus Menü und Fußbereich und die Zeile „Wir suchen Verstärkung“ auf „Über uns“ nehmen.
 
@@ -35,6 +36,7 @@ Später:
 
 - `index.html`: Startseite (mit Einsatzgebiet und Google-Datenblock)
 - `leistungen.html`, `ueber-uns.html`, `kosten.html` (Rechtsstand regelmäßig prüfen), `fragen.html` (mit Google-Datenblock der Fragen)
+- `entlastungsbetrag.html` mit `entlastungsbetrag.js`: Fristen und Rechner zum Entlastungsbetrag. Der Rechner rechnet nur im Browser, nichts wird gesendet oder gespeichert. Alles mit `data-bis="JJJJ-MM-TT"` verschwindet nach diesem Tag von selbst
 - `kontakt.html`: Kontaktformular; `mitarbeiten.html`: Stellenangebot mit Bewerbungsformular (als „Jobs“ verlinkt)
 - `danke.html`: nach dem Absenden (`danke.html?bewerbung` zeigt die Schritte für Bewerber)
 - `impressum.html`, `datenschutz.html`, `404.html`

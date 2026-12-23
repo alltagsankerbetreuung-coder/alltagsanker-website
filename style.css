@@ -1683,6 +1683,82 @@ ul.crosses li::after {
 .nummern h3 { margin: 0 0 0.25rem; font-size: 1.375rem; }
 .nummern p { margin: 0; }
 
+/* Entlastungsbetrag: Das lange erste Wort der Überschrift passt auch auf ein schmales Handy */
+@media screen and (max-width: 29.99em) {
+  .seiten-kopf h1.h1-lang { font-size: min(var(--fs-h1), 10vw); }
+}
+
+/* Entlastungsbetrag: Rechner. Ohne JavaScript steht alles im Text, der Rechner fehlt dann ganz. */
+html:not(.js) .rechner-abschnitt { display: none; }
+.rechner, .rechner-ergebnis { max-width: 44rem; }
+.rechner [hidden], .rechner-ergebnis[hidden], .frist[hidden], .nummern li[hidden] { display: none; }
+.rechner fieldset { margin-bottom: 2rem; }
+.rechner legend { font-size: 1.375rem; font-weight: var(--w-h3); line-height: 1.3; color: var(--navy); }
+.rechner .feld-hinweis, .rechner .feld-fehler { margin-bottom: 0.5rem; }
+.wahl { display: grid; gap: 0.5rem; }
+.wahl label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--field);
+  border-radius: 10px;
+  background: var(--weiss);
+  cursor: pointer;
+}
+.wahl label:hover { border-color: var(--navy); }
+.wahl label:has(input:checked) { border-color: var(--navy); background: var(--salbei); font-weight: 600; }
+.wahl input { flex: none; margin: 0; }
+.wahl-dazu { margin: 1rem 0 0; }
+.wahl-dazu label { font-weight: 600; }
+.wahl-dazu input, .wahl-dazu select { max-width: 16rem; }
+.rechner-ergebnis {
+  margin-top: 2.5rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 2px solid var(--navy);
+  border-radius: var(--radius);
+  background: var(--creme);
+}
+.rechner-ergebnis h3 { margin: 0 0 0.5rem; font-size: 1.375rem; }
+.rechner-ergebnis h3:focus { outline: none; }
+.ergebnis-satz { margin: 0 0 1rem; font-size: var(--fs-lead); font-weight: 600; line-height: 1.35; color: var(--navy); }
+.ergebnis-liste { margin: 0 0 1rem; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.ergebnis-liste li { margin: 0; padding-block: 0.6rem; border-bottom: 1px solid var(--line); }
+.ergebnis-liste span { display: block; }
+.rechner-ergebnis .note { margin-top: 1rem; }
+.ergebnis-wege { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0; }
+/* Am Rechner steht das Ergebnis neben den Fragen */
+@media (min-width: 64em) {
+  .rechner-raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; align-items: start; }
+  .rechner-ergebnis { position: sticky; top: 7rem; margin-top: 0; }
+}
+.nummern + p { margin-top: 1rem; }
+
+/* Entlastungsbetrag: vier Vierteljahre, darüber das Geld aus 2026 */
+.fristen { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.frist {
+  display: grid;
+  gap: 0.2rem;
+  align-content: start;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  border-top: 6px solid var(--sonne);
+  background: var(--weiss);
+}
+.frist-rest { border-top-color: var(--navy); background: var(--salbei); }
+.frist-betrag { font-size: var(--fs-h3); font-weight: var(--w-h3); line-height: 1.2; color: var(--navy); }
+@media (min-width: 40em) {
+  .fristen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Das Geld aus 2026 reicht über die ersten beiden Vierteljahre */
+  .frist-rest { grid-column: 1 / span 2; }
+  .frist-rest + .frist { grid-column: 1; }
+}
+@media (min-width: 64em) {
+  .fristen { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 /* Zeile mit Einsatzgebiet und Link */
 .region-zeile {
   display: flex;
@@ -1906,7 +1982,7 @@ main > section:not([class]) { padding-block: var(--folge); }
   .kopfleiste, .hauptmenue, .menue-knopf, .btn-kopf, .skip-link,
   .btn, .knopf-reihe, .pfeil-link, .knopf-text, form, .abschluss, .abschluss-band,
   .schichtkante, .fuss-kante, .hoehenlinien, .weiche, .fuss-werkzeuge,
-  .hero-bild, .seiten-kopf-bild, .besuch-bild, .leistung-bild, .abschluss-fels, .karte, .js .nur-js,
+  .hero-bild, .seiten-kopf-bild, .besuch-bild, .leistung-bild, .abschluss-fels, .karte, .js .nur-js, .js .knopf-text.nur-js,
   .person-eintrag::before, .faq-sprung, .fuss-raster > div:not(.fuss-marke) { display: none !important; }
 
   .kopf { position: static; border: 0; }
@@ -1939,12 +2015,15 @@ main > section:not([class]) { padding-block: var(--folge); }
 
   /* Kleine Einheiten nicht trennen, große Blöcke dürfen umbrechen */
   .kachel, .person-eintrag, .leistungen-liste li, .zwei-wege > li, .schritte li, details,
-  .besuch-liste li, .nummern li, .kontakt-angaben > li, .angehoerige-satz, .bereitlegen {
+  .besuch-liste li, .nummern li, .kontakt-angaben > li, .angehoerige-satz, .bereitlegen, .kopf-block {
     break-inside: avoid;
     background: #fff !important;
     border-color: #999 !important;
   }
-  h2, h3, .marke { break-after: avoid; }
+  h2, h3, .marke, .kopf-block { break-after: avoid; }
+
+  /* Kreuze als Linie, weil Browser farbige Flächen meist nicht drucken */
+  ul.crosses li::before, ul.crosses li::after { height: 0; border: 0; border-top: 2px solid #000; background: none; }
 
   /* Antworten der Fragen beim Drucken zeigen */
   details::details-content { content-visibility: visible; display: block; }
@@ -1953,14 +2032,26 @@ main > section:not([class]) { padding-block: var(--folge); }
   .faq-group summary::before, .faq-group summary::after { display: none; }
 
   .fuss { margin-top: 0; border-top: 1px solid #000 !important; }
-  .fuss-raster { padding-block: 4mm 0 !important; }
+  .fuss-raster { display: block; padding-block: 4mm 0 !important; }
+  /* Kontakt platzsparend: links Logo und Orte, rechts die Anschrift */
+  .fuss-marke { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10mm; align-content: start; }
+  .fuss-marke > .fuss-adresse { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+  .fuss-adresse a, .fuss-logo { min-height: 0; }
   .fuss-leiste { break-before: avoid; padding-block: 2mm 0; }
   .fuss-leiste::before { background: #000; }
   .fuss-logo img { content: url("images/logo-kurz.svg"); width: 45mm; }
   .karte-orte li { color: #000; }
 
+  /* Entlastungsbetrag: Den Rechner nur drucken, wenn ein Ergebnis dasteht */
+  .rechner-abschnitt:not(.hat-ergebnis), .rechner-abschnitt .kopf-block > p { display: none !important; }
+  .rechner-raster { display: block; }
+  .rechner-ergebnis { position: static; margin-top: 0; }
+  .rechner-ergebnis, .frist { break-inside: avoid; border: 1px solid #999 !important; background: #fff !important; }
+  .frist-betrag, .ergebnis-satz { color: #000; font-size: 14pt; }
+  .fristen { grid-template-columns: repeat(2, minmax(0, 1fr)); break-inside: avoid; }
+
   /* Nur einen Abschnitt drucken (z. B. „Für Angehörige“): Rest ausblenden, Kontakt bleibt */
-  html.druck-teil main > :not(.druck-ziel) { display: none !important; }
+  html.druck-teil main > :not(.druck-ziel), html.druck-teil .fuss-logo { display: none !important; }
   html.druck-teil .druck-ziel { padding-top: 0 !important; }
 }
 
