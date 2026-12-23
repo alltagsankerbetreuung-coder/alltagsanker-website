@@ -89,14 +89,6 @@
     },
     {
       "@type": "Question",
-      "name": "Ab wann kann die Betreuung beginnen?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Wir starten im Januar 2027. Sie können sich schon jetzt bei uns vormerken lassen."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Was kosten Betreuung und Haushaltshilfe?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -124,7 +116,7 @@
       "name": "Was ist der Entlastungsbetrag?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Das ist Geld der Pflegekasse für Unterstützung im Alltag. Ab Januar 2027 sind das bis zu 393 Euro je Vierteljahr, also 131 Euro im Monat. Was Sie in einem Vierteljahr nicht nutzen, verfällt am Ende des Vierteljahrs. Die Pflegekasse zahlt es nicht an Sie aus. Sie bezahlt damit anerkannte Angebote wie unseres. Was für Sie persönlich gilt, klären wir mit Ihnen und Ihrer Pflegekasse."
+        "text": "Das ist Geld der Pflegekasse für Unterstützung im Alltag. Ab Januar 2027 sind das bis zu 393 Euro je Vierteljahr, also 131 Euro im Monat. Was Sie in einem Vierteljahr nicht nutzen, verfällt am Ende des Vierteljahrs. Die Pflegekasse zahlt es nicht an Sie aus. Sie bezahlt damit anerkannte Angebote wie unseres. Was für Sie persönlich gilt, klären wir mit Ihnen und Ihrer Pflegekasse. Fristen und Rechner zum Entlastungsbetrag"
       }
     },
     {
@@ -141,6 +133,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Nein, das müssen Sie nicht. Auf Wunsch rechnen wir direkt mit Ihrer Pflegekasse ab. Dann müssen Sie nichts vorstrecken."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ich bin privat versichert oder bekomme Beihilfe. Was gilt für mich?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Auch Sie bekommen mit Pflegegrad den Entlastungsbetrag. Wir schicken Ihnen jeden Monat eine Rechnung. Sie bezahlen sie und reichen sie bei Ihrer Pflegeversicherung ein. Bekommen Sie Beihilfe? Dann reichen Sie die Rechnung danach auch bei Ihrer Beihilfestelle ein. Unsere Bestätigung, dass wir anerkannt sind, bekommen Sie dazu."
       }
     },
     {
@@ -164,7 +164,15 @@
       "name": "Ich möchte mehr Zeit, als die Pflegekasse bezahlt. Geht das?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Was über die Leistung der Pflegekasse hinausgeht, bezahlen Sie privat per Rechnung. Wie viel Zeit zu Ihnen passt, besprechen wir im Erstgespräch."
+        "text": "Ja. Was über die Leistung der Pflegekasse hinausgeht, bezahlen Sie privat per Rechnung. Mit Pflegegrad 2, 3, 4 oder 5 können Sie auch Geld für den Pflegedienst dafür nutzen. Ihr Pflegegeld wird dann kleiner. Wie viel Zeit zu Ihnen passt, besprechen wir im Erstgespräch. Beide Wege mit Beträgen"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich die Kosten von der Steuer absetzen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Das ist möglich, wenn Sie Einkommensteuer zahlen. Für Betreuung bei Ihnen zu Hause, die Sie selbst bezahlen, können Sie 20 Prozent der Kosten von der Steuer abziehen, höchstens 4.000 Euro im Jahr. Bezahlen Sie unsere Rechnungen per Überweisung und heben Sie sie auf. Was die Pflegekasse zahlt, zählt nicht mit. Genaues sagt Ihnen Ihr Finanzamt oder Ihre Steuerberatung."
       }
     },
     {
@@ -349,9 +357,6 @@
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
-  <aside class="kopfleiste" aria-label="Hinweis">
-    <a class="kopfleiste-link" href="kontakt"><span class="lang">Neu in Bottrop: Wir starten im <span class="datum">Januar <span class="zahl">2027</span></span>. <span class="unterstrichen">Lassen Sie sich schon jetzt vormerken.</span></span><span class="kurz">Start <span class="datum">Januar <span class="zahl">2027</span></span> · <span class="unterstrichen">Jetzt vormerken</span></span></a>
-  </aside>
   <header class="kopf">
     <div class="container kopf-innen">
       <a class="kopf-logo" href="./"><img src="images/logo-kurz.svg" alt="Alltagsfels, zur Startseite" width="586" height="143" /></a>
@@ -440,10 +445,6 @@
           <summary>Bekomme ich einen Vertrag?</summary>
           <div class="faq-answer"><p>Ja. Bevor die Betreuung beginnt, bekommen Sie alles schriftlich. Sie können es in Ruhe lesen, auch zusammen mit Ihrer Familie. Erst dann entscheiden Sie.</p></div>
         </details>
-        <details>
-          <summary>Ab wann kann die Betreuung beginnen?</summary>
-          <div class="faq-answer"><p>Wir starten im Januar <span class="zahl">2027</span>. Sie können sich schon jetzt bei uns vormerken lassen.</p></div>
-        </details>
       </div>
       <div class="faq-group" id="pflegekasse">
         <h2>Kosten und Pflegekasse</h2>
@@ -461,7 +462,7 @@
         </details>
         <details>
           <summary>Was ist der Entlastungsbetrag?</summary>
-          <div class="faq-answer"><p>Das ist Geld der Pflegekasse für Unterstützung im Alltag. Ab Januar <span class="zahl">2027</span> sind das bis zu <span class="zahl">393</span>&nbsp;Euro je Vierteljahr, also <span class="zahl">131</span>&nbsp;Euro im Monat. Was Sie in einem Vierteljahr nicht nutzen, verfällt am Ende des Vierteljahrs. Die Pflegekasse zahlt es nicht an Sie aus. Sie bezahlt damit anerkannte Angebote wie unseres. Was für Sie persönlich gilt, klären wir mit Ihnen und Ihrer Pflegekasse.</p></div>
+          <div class="faq-answer"><p>Das ist Geld der Pflegekasse für Unterstützung im Alltag. Ab Januar <span class="zahl">2027</span> sind das bis zu <span class="zahl">393</span>&nbsp;Euro je Vierteljahr, also <span class="zahl">131</span>&nbsp;Euro im Monat. Was Sie in einem Vierteljahr nicht nutzen, verfällt am Ende des Vierteljahrs. Die Pflegekasse zahlt es nicht an Sie aus. Sie bezahlt damit anerkannte Angebote wie unseres. Was für Sie persönlich gilt, klären wir mit Ihnen und Ihrer Pflegekasse. <a href="entlastungsbetrag">Fristen und Rechner zum Entlastungsbetrag</a></p></div>
         </details>
         <details>
           <summary>Ich habe Pflegegrad 1. Zahlt die Pflegekasse?</summary>
@@ -470,6 +471,10 @@
         <details>
           <summary>Muss ich das Geld erst selbst bezahlen?</summary>
           <div class="faq-answer"><p>Nein, das müssen Sie nicht. Auf Wunsch rechnen wir direkt mit Ihrer Pflegekasse ab. Dann müssen Sie nichts vorstrecken.</p></div>
+        </details>
+        <details id="privat">
+          <summary>Ich bin privat versichert oder bekomme Beihilfe. Was gilt für mich?</summary>
+          <div class="faq-answer"><p>Auch Sie bekommen mit Pflegegrad den Entlastungsbetrag. Wir schicken Ihnen jeden Monat eine Rechnung. Sie bezahlen sie und reichen sie bei Ihrer Pflegeversicherung ein. Bekommen Sie Beihilfe? Dann reichen Sie die Rechnung danach auch bei Ihrer Beihilfestelle ein. Unsere Bestätigung, dass wir anerkannt sind, bekommen Sie dazu.</p></div>
         </details>
         <details>
           <summary>Ich habe noch keinen Pflegegrad. Wie bekomme ich einen?</summary>
@@ -481,7 +486,11 @@
         </details>
         <details>
           <summary>Ich möchte mehr Zeit, als die Pflegekasse bezahlt. Geht das?</summary>
-          <div class="faq-answer"><p>Ja. Was über die Leistung der Pflegekasse hinausgeht, bezahlen Sie privat per Rechnung. Wie viel Zeit zu Ihnen passt, besprechen wir im Erstgespräch.</p></div>
+          <div class="faq-answer"><p>Ja. Was über die Leistung der Pflegekasse hinausgeht, bezahlen Sie privat per Rechnung. Mit Pflegegrad 2, 3, 4 oder&nbsp;5 können Sie auch Geld für den Pflegedienst dafür nutzen. Ihr Pflegegeld wird dann kleiner. Wie viel Zeit zu Ihnen passt, besprechen wir im Erstgespräch. <a href="entlastungsbetrag#mehr">Beide Wege mit Beträgen</a></p></div>
+        </details>
+        <details id="steuer">
+          <summary>Kann ich die Kosten von der Steuer absetzen?</summary>
+          <div class="faq-answer"><p>Das ist möglich, wenn Sie Einkommensteuer zahlen. Für Betreuung bei Ihnen zu Hause, die Sie selbst bezahlen, können Sie <span class="zahl">20</span>&nbsp;Prozent der Kosten von der Steuer abziehen, höchstens <span class="zahl">4.000</span>&nbsp;Euro im Jahr. Bezahlen Sie unsere Rechnungen per Überweisung und heben Sie sie auf. Was die Pflegekasse zahlt, zählt nicht mit. Genaues sagt Ihnen Ihr Finanzamt oder Ihre Steuerberatung.</p></div>
         </details>
         <details>
           <summary>Können meine Kinder die Betreuung für mich bezahlen?</summary>
@@ -612,6 +621,7 @@
         <ul>
           <li><a href="leistungen">Leistungen</a></li>
           <li><a href="kosten">Kosten und Pflegekasse</a></li>
+          <li><a href="entlastungsbetrag">Entlastungsbetrag: Fristen und Rechner</a></li>
           <li><a href="fragen">Fragen und Antworten</a></li>
           <li><a href="ueber-uns">Über uns</a></li>
           <li><a href="./#einsatzgebiet">Unser Einsatzgebiet</a></li>

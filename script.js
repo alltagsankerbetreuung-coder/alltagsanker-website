@@ -120,6 +120,14 @@ document.querySelectorAll("[data-drucken]").forEach(function (knopf) {
 });
 window.addEventListener("afterprint", druckTeilAufheben);
 
+// Direkter Verweis auf eine Frage, zum Beispiel fragen#steuer: Antwort gleich aufklappen
+function frageAufklappen() {
+  var ziel = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+  if (ziel && ziel.tagName === "DETAILS") ziel.open = true;
+}
+frageAufklappen();
+window.addEventListener("hashchange", frageAufklappen);
+
 // Beim Drucken alle Antworten der Fragen zeigen, danach wie vorher
 var geschlosseneFragen = [];
 window.addEventListener("beforeprint", function () {
