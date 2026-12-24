@@ -1831,6 +1831,13 @@ html:not(.js) .rechner-abschnitt { display: none; }
   .tagebuch td:last-child { color: var(--text-soft); }
 }
 
+/* Seite für Angehörige: Sätze für das Gespräch */
+.saetze { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.saetze li { margin: 0; padding: 0.8rem 1.1rem; border-left: 4px solid var(--sonne-tinte); border-radius: 0 var(--radius) var(--radius) 0; background: var(--sand); }
+.faq-mehr { margin: 0 0 1rem; }
+/* Wichtiger Hinweis unter einer Liste, in normaler Schriftgröße */
+.merksatz { max-width: 42rem; margin-top: 1.75rem; }
+
 /* Beratungsstellen: eine Karte je Stadt */
 .stellen .tel-link { font-weight: 600; }
 .stellen-fuss { margin-top: 2rem; }

@@ -273,10 +273,57 @@ def besuch():
     return svg(W, HB, body)
 
 
+def eltern():
+    """Tochter und Vater am Küchentisch, dazwischen ein Zettel zum Aufschreiben."""
+    Y, s = 436, 1.1
+    T = Y - 140 * s
+    o = fenster(250, 76, 152, 120, huegel_aussicht(250, 76, 152, 120, tetra=False))
+    o += uhr(476, 138, r=20)
+    o += rect(150, 104, 58, 74, fill=WEISS, rx=2) + rect(156, 110, 46, 62, fill=SALBEI_M) + circle(179, 134, 10, fill=SONNE) + path('M156 172 L176 146 L188 158 L202 144 L202 172 Z', fill=SALBEI_D)
+    o += ellipse(320, Y + 2, 210, 12, fill=SALBEI_M)
+    o += stuhl_seite(174, Y, facing=1, s=s, lehne=96) + stuhl_seite(466, Y, facing=-1, s=s, lehne=96)
+    a = sitzend(SENIOR, 174, Y, facing=1, s=s, arme=('tisch', 'tisch_v'), expr='laecheln', lean=5, tilt=3)
+    b = sitzend(TOCHTER, 466, Y, facing=-1, s=s, arme=('tisch', 'reden_v'), expr='reden', lean=6, tilt=-3)
+    o += zeichne(a, ohne=('arm_v',)) + zeichne(b, ohne=('arm_v',))
+    o += rect(206, T, 228, 12, fill=HALDE_D, rx=4) + rect(216, T + 12, 208, 10, fill=HALDE)
+    o += rect(240, T + 22, 10, Y - T - 22, fill=HALDE_D) + rect(390, T + 22, 10, Y - T - 22, fill=HALDE_D)
+    # Zettel mit Stift, liegt auf dem Tisch
+    o += path(f'M296 {n(T - 1)} L352 {n(T - 1)} L346 {n(T - 11)} L302 {n(T - 11)} Z', fill=WEISS)
+    o += path(f'M307 {n(T - 8)} H336 M305 {n(T - 5)} H330', stroke=HALDE_D, w=1.6)
+    o += path(f'M340 {n(T - 3)} L362 {n(T - 10)}', stroke=ROST, w=3.4)
+    o += tasse(264, T, s=1.0, inhalt=True, henkel=-1) + tasse(380, T, s=1.0, inhalt=True)
+    o += a['arm_v'] + b['arm_v']
+    return svg(W, H, rahmen_bogen(o, 'el'))
+
+
+def fotoalbum():
+    """Eine ältere Dame und ein Alltagshelfer sehen auf dem Sofa ein Fotoalbum an."""
+    Y, s = 436, 1.1
+    o = rect(262, 66, 74, 92, fill=WEISS, rx=2) + rect(269, 73, 60, 78, fill=SALBEI_M) + circle(299, 100, 12, fill=SONNE) + path('M269 151 L293 122 L309 138 L329 116 L329 151 Z', fill=SALBEI_D)
+    o += rect(354, 92, 50, 50, fill=WEISS, rx=2) + rect(360, 98, 38, 38, fill=SAND_D) + circle(379, 112, 7, fill=ROST) + path('M367 136 Q379 116 391 136 Z', fill=ROST)
+    # Stehlampe
+    o += rect(498, 176, 5, 222, fill=NAVY) + path('M476 180 L526 180 L516 140 L486 140 Z', fill=SONNE)
+    o += pflanze(540, 404, s=1.3)
+    o += sofa(150, 476, Y, color=SONNE, s=s)
+    a = sitzend(SENIORIN, 236, Y, facing=1, s=s, arme=('schoss', 'zeigen_v'), expr='lachen', tilt=8, lean=4)
+    b = sitzend(HELFER, 398, Y, facing=-1, s=s, arme=('schoss', 'buch_v'), expr='laecheln', tilt=6, lean=4)
+    o += zeichne(a, ohne=('arm_v',)) + zeichne(b, ohne=('arm_v',))
+    # aufgeschlagenes Album mit Fotos, schräg gehalten
+    x, y = 318, Y - 132
+    o += path(f'M{x} {y + 34} L{x - 62} {y + 22} L{x - 54} {y - 26} L{x} {y - 14} Z', fill=ROST_D) + path(f'M{x} {y + 34} L{x + 62} {y + 22} L{x + 54} {y - 26} L{x} {y - 14} Z', fill=ROST)
+    o += path(f'M{x} {y + 28} L{x - 56} {y + 17} L{x - 49} {y - 28} L{x} {y - 17} Z', fill=WEISS) + path(f'M{x} {y + 28} L{x + 56} {y + 17} L{x + 49} {y - 28} L{x} {y - 17} Z', fill=CREME)
+    o += path(f'M{x - 43} {y - 18} L{x - 25} {y - 14} L{x - 27} {y + 3} L{x - 46} {y - 1} Z', fill=SALBEI_D) + path(f'M{x - 20} {y - 12} L{x - 6} {y - 9} L{x - 6} {y + 7} L{x - 22} {y + 4} Z', fill=SONNE)
+    o += path(f'M{x - 40} {y + 6} L{x - 14} {y + 12} L{x - 14} {y + 21} L{x - 41} {y + 15} Z', fill=BLUE)
+    o += path(f'M{x + 8} {y - 10} L{x + 42} {y - 18} L{x + 46} {y + 5} L{x + 8} {y + 13} Z', fill=SALBEI_M) + circle(x + 26, y - 5, 5, fill=SONNE) + path(f'M{x + 8} {y + 13} L{x + 22} {y - 1} L{x + 31} {y + 5} L{x + 45} {y - 4} L{x + 46} {y + 5} Z', fill=SALBEI_DD)
+    o += path(f'M{x} {y - 17} V{y + 28}', stroke=HALDE_D, w=1.6)
+    o += a['arm_v'] + b['arm_v']
+    return svg(W, H, rahmen_bogen(o, 'fo'))
+
+
 ALLE = {'hero-kueche': hero, 'spot-gesellschaft': spot_gesellschaft, 'spot-begleitung': spot_begleitung, 'spot-haushalt': spot_haushalt,
         'spot-ordnen': spot_ordnen, 'spot-angehoerige': spot_angehoerige, 'kontakt-telefon': kontakt, 'kosten-sofa': kosten,
         'fragen-bank': fragen, 'jobs-spiel': mitarbeiten, 'ueber-bottrop': ueber, 'danke-brief': danke, 'wegweiser': fehler404,
-        'besuch-tuer': besuch}
+        'besuch-tuer': besuch, 'eltern-kueche': eltern, 'fotoalbum': fotoalbum}
 
 if __name__ == '__main__':
     import sys, os

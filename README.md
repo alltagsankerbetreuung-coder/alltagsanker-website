@@ -29,7 +29,7 @@ Später:
 
 - Nach dem 30.06.2027: Sätze zum Geld aus 2026 aus `kosten.html` und `entlastungsbetrag.html` nehmen (auf der zweiten Seite sind sie ab dann schon unsichtbar) und die Frage „Haben Sie … 2026 schon genutzt?“ samt Rechenweg aus dem Rechner entfernen.
 - Zum Jahreswechsel 2027/2028: Beträge und Fristen in `entlastungsbetrag.html` und `entlastungsbetrag.js` für 2028 prüfen, Titel und „Stand“ anpassen, dazu die Leiste „Neu ab 2027“ oben auf der Startseite. Pflegegrad 1 endet am 30.06.2028.
-- Einmal im Jahr und nach jedem Hinweis: Anschriften und Telefonnummern der Beratungsstellen in `pflegegrad-beantragen.html` prüfen, „Stand“ anpassen. Nach dem 30.04.2027 können die zwei Sätze zur längeren Wartezeit ganz weg (sie sind ab dann schon unsichtbar).
+- Einmal im Jahr und nach jedem Hinweis: Anschriften und Telefonnummern der Beratungsstellen in `pflegegrad-beantragen.html`, `betreuung-bei-demenz.html` und `hilfe-fuer-eltern.html` prüfen, „Stand“ anpassen. Nach dem 30.04.2027 können die zwei Sätze zur längeren Wartezeit ganz weg (sie sind ab dann schon unsichtbar).
 - Wirtschafts-Identifikationsnummer ins Impressum, falls vergeben. Nach der Anerkennung von einer Fachperson klären lassen, ob die Behörde ins Impressum muss. Impressum und Datenschutz von einer Fachperson prüfen lassen.
 - Stellenangebot: Wenn alle Stellen besetzt sind, „Jobs“ aus Menü und Fußbereich und die Zeile „Wir suchen Verstärkung“ auf „Über uns“ nehmen.
 
@@ -39,6 +39,8 @@ Später:
 - `leistungen.html`, `ueber-uns.html`, `kosten.html` (Rechtsstand regelmäßig prüfen), `fragen.html` (mit Google-Datenblock der Fragen)
 - `entlastungsbetrag.html` mit `entlastungsbetrag.js`: Fristen und Rechner zum Entlastungsbetrag. Der Rechner rechnet nur im Browser, nichts wird gesendet oder gespeichert
 - `pflegegrad-beantragen.html`: Schritte, Mustertext (als E-Mail öffnen, kopieren, als Brief drucken), Pflege-Tagebuch zum Ausdrucken und Beratungsstellen in unseren Städten
+- `hilfe-fuer-eltern.html`: für Töchter und Söhne (Anzeichen, Gespräch, erste Schritte, was man eine Alltagshilfe fragen kann). Die Antworten dort (Kündigung, Führungszeugnis, Notfall, Schlüssel, Übersicht) müssen zum Betreuungsvertrag passen, ebenso die gleichen Fragen in `fragen.html`
+- `betreuung-bei-demenz.html`: Betreuung bei Demenz, Tipps für den Anfang, Beratungsstellen
 - Auf jeder Seite: Was `data-bis="JJJJ-MM-TT"` trägt, verschwindet nach diesem Tag von selbst (`script.js`)
 - `kontakt.html`: Kontaktformular; `mitarbeiten.html`: Stellenangebot mit Bewerbungsformular (als „Jobs“ verlinkt)
 - `danke.html`: nach dem Absenden (`danke.html?bewerbung` zeigt die Schritte für Bewerber)
