@@ -169,6 +169,8 @@ def pruefe_seiten(start):
                 melde(s, f"{pflicht} wird nicht geladen")
         if bloecke(html, "header") != kopf_vorlage and s != "danke.html":
             melde(s, "Kopfbereich weicht von der Startseite ab")
+        if html.count('<aside class="kopf-zeile"') != 1 or "tel:+4920417230741" not in html.split('<header class="kopf">')[0]:
+            melde(s, "Zeile oben (Telefon und Schriftgröße) fehlt")
         if bloecke(html, "footer") != fuss_vorlage:
             melde(s, "Fußbereich weicht von der Startseite ab")
 

@@ -29,6 +29,12 @@
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+  <aside class="kopf-zeile" aria-label="Telefon und Schriftgröße">
+    <div class="container">
+      <p>Rufen Sie uns an: <a href="tel:+4920417230741">02041 7230741</a> <span class="kopf-zeiten">(Montag bis Freitag, 8&nbsp;bis&nbsp;16&nbsp;Uhr)</span></p>
+      <div class="nur-js"><div class="schrift-schalter" role="group" aria-label="Schriftgröße"><span aria-hidden="true">Schrift größer:</span><button type="button" data-schrift="1" aria-pressed="true">A<span class="nur-vorlesen"> normal</span></button><button type="button" data-schrift="2" aria-pressed="false">A+<span class="nur-vorlesen"> größer</span></button><button type="button" data-schrift="3" aria-pressed="false">A++<span class="nur-vorlesen"> am größten</span></button></div></div>
+    </div>
+  </aside>
   <header class="kopf">
     <div class="container kopf-innen">
       <a class="kopf-logo" href="./"><img src="images/logo-kurz.svg" alt="Alltagsfels, zur Startseite" width="586" height="143" /></a>
@@ -47,9 +53,10 @@
           <li class="menue-jobs"><a href="mitarbeiten">Jobs</a></li>
         </ul>
         <div class="menue-extra">
+          <div class="nur-js menue-schrift"><div class="schrift-schalter" role="group" aria-label="Schriftgröße"><span aria-hidden="true">Schrift größer:</span><button type="button" data-schrift="1" aria-pressed="true">A<span class="nur-vorlesen"> normal</span></button><button type="button" data-schrift="2" aria-pressed="false">A+<span class="nur-vorlesen"> größer</span></button><button type="button" data-schrift="3" aria-pressed="false">A++<span class="nur-vorlesen"> am größten</span></button></div></div>
           <a class="btn" href="kontakt">Kostenloses Erstgespräch anfragen</a>
-          <p>Oder per E-Mail: <a href="mailto:info@alltagsfels.de">info@alltagsfels.de</a></p>
           <p>Oder anrufen: <a href="tel:+4920417230741">02041 7230741</a></p>
+          <p>Oder per E-Mail: <a href="mailto:info@alltagsfels.de">info@alltagsfels.de</a></p>
         </div>
       </nav>
       <a class="btn btn-klein btn-kopf" href="kontakt">Erstgespräch</a>
@@ -62,7 +69,12 @@
     <div class="container raster seiten-kopf-raster">
       <div class="seiten-kopf-text">
         <h1 id="seiten-titel">Lernen wir uns kennen</h1>
-        <p class="lead">Wir freuen uns auf Ihre Nachricht. Unverbindlich und persönlich.</p>
+        <p class="lead">Rufen Sie uns an oder schreiben Sie uns. Unverbindlich und persönlich.</p>
+        <div class="kontakt-schnell">
+          <a class="btn" href="tel:+4920417230741"><svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#i-telefon"/></svg>Anrufen: <span class="nummer">02041 7230741</span></a>
+          <p>Montag bis Freitag, 8&nbsp;bis&nbsp;16&nbsp;Uhr</p>
+          <a class="pfeil-link" href="#anfrage">Lieber schreiben <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#i-pfeil"/></svg></a>
+        </div>
       </div>
       <div class="seiten-kopf-bild"><img src="images/kontakt-telefon.svg" alt="Zeichnung: Eine ältere Dame sitzt im Sessel und telefoniert." width="640" height="462" fetchpriority="high" /></div>
     </div>
@@ -79,18 +91,13 @@
     <div class="container contact-grid">
       <ul class="kontakt-angaben">
         <li>
-          <h2>Telefon</h2>
-          <p><a class="tel-link" href="tel:+4920417230741">02041 7230741</a></p>
-          <p>Montag bis Freitag, 8&nbsp;bis&nbsp;16&nbsp;Uhr</p>
-        </li>
-        <li>
           <h2>E-Mail</h2>
           <p><a class="mail-link" href="mailto:info@alltagsfels.de">info<wbr />@alltagsfels.de</a></p>
         </li>
         <li>
           <h2>Rückruf</h2>
-          <p>Lieber telefonieren? Geben Sie im Formular Ihre Nummer an, dann rufen wir Sie an.</p>
-          <a class="pfeil-link" href="#rueckruf">Zum Feld für Ihre Telefonnummer <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#i-pfeil"/></svg></a>
+          <p>Sollen wir Sie anrufen? Dann reichen im Formular Ihr Name und Ihre Telefonnummer.</p>
+          <a class="pfeil-link" href="#rueckruf">Rückruf anfragen <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#i-pfeil"/></svg></a>
         </li>
         <li>
           <h2>Einsatzgebiet</h2>
@@ -105,8 +112,9 @@
         </li>
       </ul>
       <form class="contact-form" id="anfrage" action="https://script.google.com/macros/s/AKfycbw7gGb74VhhN5qn1tZ-3dNXT_q_tFCQuEctmCg3e3l9tt-GozbigzDP3H-HdC86wmENrQ/exec" method="POST" accept-charset="UTF-8" data-danke="danke">
+        <span class="sprungziel" id="rueckruf"></span>
         <h2 class="form-title">Schreiben Sie uns</h2>
-        <p class="form-intro">Felder mit <span class="req">*</span> brauchen wir, um Ihnen zu antworten.</p>
+        <p class="form-intro">Felder mit <span class="req">*</span> brauchen wir, um Ihnen zu antworten. Für einen Rückruf reichen Ihr Name und Ihre Telefonnummer.</p>
         <input type="hidden" name="art" value="anfrage" />
         <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div class="field">
@@ -117,7 +125,7 @@
           <legend>Wie dürfen wir Sie erreichen?</legend>
           <p class="feld-hinweis" id="erreichbar-hinweis">Bitte geben Sie Telefon oder E-Mail an. Eines von beiden reicht.</p>
           <p class="feld-fehler erreichbar-fehler" role="alert" hidden>Bitte geben Sie Ihre Telefonnummer oder Ihre E-Mail-Adresse an.</p>
-          <div class="field" id="rueckruf">
+          <div class="field feld-telefon">
             <label for="telefon">Ihre Telefonnummer <span class="optional">(für einen Rückruf)</span></label>
             <input type="tel" id="telefon" name="Telefon" autocomplete="tel" inputmode="tel" maxlength="40" aria-describedby="erreichbar-hinweis" />
           </div>
