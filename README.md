@@ -30,7 +30,7 @@ Später:
 - Nach dem 30.06.2027: Sätze zum Geld aus 2026 aus `kosten.html` und `entlastungsbetrag.html` nehmen (auf der zweiten Seite sind sie ab dann schon unsichtbar) und die Frage „Haben Sie … 2026 schon genutzt?“ samt Rechenweg aus dem Rechner entfernen.
 - Zum Jahreswechsel 2027/2028: Beträge und Fristen in `entlastungsbetrag.html` und `entlastungsbetrag.js` für 2028 prüfen, Titel und „Stand“ anpassen, dazu die Leiste „Neu ab 2027“ oben auf der Startseite. Pflegegrad 1 endet am 30.06.2028.
 - Einmal im Jahr und nach jedem Hinweis: Anschriften und Telefonnummern der Beratungsstellen in `pflegegrad-beantragen.html`, `betreuung-bei-demenz.html` und `hilfe-fuer-eltern.html` prüfen, „Stand“ anpassen. Nach dem 30.04.2027 können die zwei Sätze zur längeren Wartezeit ganz weg (sie sind ab dann schon unsichtbar).
-- Wirtschafts-Identifikationsnummer ins Impressum, falls vergeben. Nach der Anerkennung von einer Fachperson klären lassen, ob die Behörde ins Impressum muss. Impressum und Datenschutz von einer Fachperson prüfen lassen.
+- Wirtschafts-Identifikationsnummer ins Impressum, falls vergeben. Eine Aufsichtsbehörde muss nicht ins Impressum (geprüft 22.12.2026): Betreuung im Alltag braucht keine Zulassung, die Anerkennung ist nur für die Abrechnung mit der Pflegekasse nötig.
 - Stellenangebot: Wenn alle Stellen besetzt sind, „Jobs“ aus Menü und Fußbereich und die Zeile „Wir suchen Verstärkung“ auf „Über uns“ nehmen.
 
 ## Struktur
