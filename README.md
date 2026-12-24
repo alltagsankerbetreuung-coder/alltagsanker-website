@@ -44,6 +44,7 @@ Später:
 - `danke.html`: nach dem Absenden (`danke.html?bewerbung` zeigt die Schritte für Bewerber)
 - `impressum.html`, `datenschutz.html`, `404.html`
 - `style.css`: Gestaltung (Farben, Schriften, Abstände, Druckansicht)
+- Oben auf jeder Seite ab Tablet: `kopf-zeile` mit Telefon, Telefonzeiten und „Schrift größer“; am Handy steht beides im Menü. Auf allen Seiten gleich (prüft `pruefen.py`)
 - `kopf.js`: im Kopf jeder Seite, setzt die gespeicherte Schriftgröße vor dem Anzeigen (keine Sprünge)
 - `script.js`: Menü, „Schrift größer“, Drucken (`data-drucken="id"` druckt nur diesen Abschnitt, mit der Klasse `druck-blatt` ohne Fuß, mit `druck-brief` auch ohne Kopf), „Text kopieren“ (`data-kopieren="id"`), Angaben mit Ablauftag, Formulare (Prüfung „Telefon oder E-Mail“, Senden, Fehlerkasten), Jahreszahl
 - `fonts/`: Atkinson Hyperlegible Next (Text und Überschriften) und die Ziffern 0–9 aus Inter (Null ohne Strich), lokal
