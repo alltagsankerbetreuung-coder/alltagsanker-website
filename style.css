@@ -2100,9 +2100,9 @@ main > section:not([class]) { padding-block: var(--folge); }
 /* ---------- 14. Druck ---------- */
 
 @media print {
-  @page { margin: 18mm 16mm; }
+  @page { margin: 15mm 16mm; }
   html, html.schrift-2, html.schrift-3 { font-size: 12pt; }
-  body { background: #fff; color: #000; font-size: 12pt; line-height: 1.45; }
+  body { background: #fff; color: #000; font-size: 12pt; line-height: 1.4; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 
   .kopfleiste, .hauptmenue, .menue-knopf, .btn-kopf, .skip-link,
@@ -2130,7 +2130,7 @@ main > section:not([class]) { padding-block: var(--folge); }
   .schritt-ziffer { font-size: 24pt; }
 
   section, .kapitel, .folge, .flaeche-navy, .band, .flaeche-sand, .flaeche-weiss, .flaeche-salbei, .fuss, .seiten-kopf {
-    padding-block: 5mm !important;
+    padding-block: 5mm 2mm !important;
     background: #fff !important;
     color: #000 !important;
     border: 0 !important;
@@ -2148,12 +2148,30 @@ main > section:not([class]) { padding-block: var(--folge); }
   }
   h2, h3, .marke, .kopf-block { break-after: avoid; }
   .kopf-block { margin-bottom: 5mm; }
-  .seiten-kopf .seiten-kopf-text { padding-bottom: 0; }
-  .nummern li { padding-block: 2mm; }
   .spalten h2, .spalten h3 { font-size: 14pt; }
 
   /* Kreuze als Linie, weil Browser farbige Flächen meist nicht drucken */
   ul.crosses li::before, ul.crosses li::after { height: 0; border: 0; border-top: 2px solid #000; background: none; }
+
+  /* Knappe Abstände sparen Blätter. Kurze Blöcke bleiben mit ihrer Überschrift zusammen. */
+  h1, h2, h3, .abgrenzung, .ruhig { break-inside: avoid; }
+  .seiten-kopf .seiten-kopf-text { padding-bottom: 0 !important; }
+  .spalten { row-gap: 5mm; }
+  .besuch-liste li, .nummern li { padding-block: 1.5mm; }
+  .kontakt-angaben > li { padding-block: 2.5mm; }
+
+  /* Kontakt: Aus dem Anruf-Knopf wird auf dem Papier die große Telefonnummer */
+  .kontakt-schnell .btn {
+    display: inline-block !important;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none !important;
+    color: #000 !important;
+    font-size: 16pt;
+    box-shadow: none;
+  }
+  .kontakt-schnell .btn .icon { display: none; }
 
   /* Antworten der Fragen beim Drucken zeigen */
   details::details-content { content-visibility: visible; display: block; }
@@ -2161,15 +2179,23 @@ main > section:not([class]) { padding-block: var(--folge); }
   .fragen-liste summary::before, .fragen-liste summary::after,
   .faq-group summary::before, .faq-group summary::after { display: none; }
 
-  .fuss { margin-top: 0; border-top: 1px solid #000 !important; break-inside: avoid; }
-  .fuss-raster { display: block; padding-block: 4mm 0 !important; }
-  /* Kontakt platzsparend: links Logo und Orte, rechts die Anschrift */
-  .fuss-marke { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10mm; align-content: start; }
-  .fuss-marke > .fuss-adresse { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+  /* Fuß als schmale Zeile: Logo, Anschrift und Telefon nebeneinander. So bleibt kein letztes Blatt nur für die Adresse. */
+  .fuss { margin-top: 0; padding-block: 2mm 0 !important; border-top: 1px solid #000 !important; break-inside: avoid; }
+  .fuss-raster { display: block; padding-block: 0 !important; }
+  .fuss-marke { display: flex; gap: 7mm; }
+  .fuss-marke > p, .fuss-leiste { display: none; }
+  .fuss-marke > .fuss-adresse {
+    width: 81mm;
+    margin-top: 0;
+    columns: 2;
+    column-gap: 5mm;
+    font-size: 10pt;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
   .fuss-adresse a, .fuss-logo { min-height: 0; }
-  .fuss-leiste { break-before: avoid; padding-block: 2mm 0; }
-  .fuss-leiste::before { background: #000; }
-  .fuss-logo img { content: url("images/logo-kurz.svg"); width: 45mm; }
+  .fuss-adresse a[href^="tel:"] { font-size: 12pt; font-weight: 700; }
+  .fuss-logo img { content: url("images/logo-kurz.svg"); width: 38mm; }
   .karte-orte li { color: #000; }
 
   /* Entlastungsbetrag: Den Rechner nur drucken, wenn ein Ergebnis dasteht */
