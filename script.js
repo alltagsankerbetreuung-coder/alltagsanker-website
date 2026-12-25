@@ -268,7 +268,8 @@ document.querySelectorAll("form.contact-form").forEach(function (form) {
       zuLangsam = true;
       if (abbruch) abbruch.abort();
     }, 60000);
-    var daten = new URLSearchParams(new FormData(form));
+    var daten;
+    try { daten = new URLSearchParams(new FormData(form)); } catch (zuAlt) { uhrenAus(); form.submit(); return; }
     daten.set("antwort", "json");
     fetch(form.action, { method: "POST", body: daten, credentials: "omit", referrerPolicy: "origin", signal: abbruch ? abbruch.signal : undefined })
       .then(function (antwort) {

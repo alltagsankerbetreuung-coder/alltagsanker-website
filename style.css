@@ -183,7 +183,7 @@ a:visited { color: var(--visited); text-decoration-style: dotted; }
 .tel-link { padding-block: 0.75em; white-space: nowrap; }
 
 /* Fokus: Navy mit Creme-Halo, nie in Sonnenfarbe */
-:focus { outline: none; }
+:focus:not(:focus-visible) { outline: none; }
 :focus-visible {
   outline: 3px solid var(--navy);
   outline-offset: 3px;
@@ -257,6 +257,28 @@ a:visited { color: var(--visited); text-decoration-style: dotted; }
 
 .kapitel { padding-block: var(--kapitel); }
 .folge { padding-block: var(--folge); }
+
+/* Sehr alte Handys (zum Beispiel iPhone 5s und 6): Sie kennen padding-inline, clamp() und Abstände in Flex-Zeilen nicht.
+   Feste Werte, damit Rand, Überschriften und Abstände stimmen. Alle neueren Browser überspringen diesen Block. */
+@supports not (padding-inline: 1rem) {
+  :root {
+    --fs-display: 2.5rem; --fs-h1: 2.25rem; --fs-h2: 1.875rem; --fs-h3: 1.5rem; --fs-lead: 1.3125rem;
+    --gutter: 1rem; --spalte-gap: 1.5rem; --kapitel: 4rem; --folge: 3.5rem;
+  }
+  .container { margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
+  .kapitel, .folge, .weiche, .abschluss-band, main > section:not([class]) { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .hero, .seiten-kopf { padding-top: 2rem; }
+  .hero-bild, .seiten-kopf-bild { margin-left: auto; margin-right: auto; }
+  .kontakt-angaben > li, .ergebnis-liste li, .heisst-liste li { padding-top: 1rem; padding-bottom: 1rem; }
+  .btn > *, .pfeil-link > *, .knopf-text > * { margin-left: 0.3em; margin-right: 0.3em; }
+  .fakten li::before { margin-right: 0.7rem; }
+  .faq-sprung a, .link-liste li > * { margin-right: 1.25rem; }
+  .menue-liste a, .knopf-reihe > * { margin-right: 1rem; }
+  .schrift-schalter button, .btn-kopf { margin-left: 0.4rem; }
+  .wahl label input { margin-right: 0.6rem; }
+  .kopf-block { margin-bottom: 2.5rem; }
+  .contact-form { padding: 1.25rem; }
+}
 
 .flaeche-creme { background: var(--creme); }
 .flaeche-sand { background: var(--sand); }
