@@ -26,14 +26,21 @@ function menueIstOffen() {
 }
 function menueSetzen(offen, fokusZurueck) {
   if (!menueKnopf || !menue) return;
-  if (offen && kopf) {
-    // Die Fläche beginnt direkt unter dem Kopf und reicht bis zum unteren Rand
+  // Die Fläche beginnt direkt unter dem Kopf und reicht bis zum unteren Rand
+  var flaecheSetzen = function () {
     var unten = Math.max(0, Math.round(kopf.getBoundingClientRect().bottom));
     document.documentElement.style.setProperty("--menue-oben", unten + "px");
-  }
+  };
+  if (offen && kopf) flaecheSetzen();
   menueKnopf.setAttribute("aria-expanded", String(offen));
   menue.classList.toggle("ist-offen", offen);
   document.documentElement.classList.toggle("menue-offen", offen);
+  // Passt das Menü nicht ganz (Handy quer, stark vergrößert), die Zeilen über dem Kopf wegschieben
+  if (offen && kopf && menue.scrollHeight > menue.clientHeight + 1 && window.scrollY < kopf.offsetTop) {
+    window.scrollTo({ top: kopf.offsetTop, behavior: "instant" });
+    flaecheSetzen();
+    setTimeout(flaecheSetzen, 250); // der Kopf wird danach noch etwas schmaler
+  }
   if (offen) {
     var erster = menue.querySelector("a");
     if (erster) erster.focus();
