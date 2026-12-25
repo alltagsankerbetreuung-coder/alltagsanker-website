@@ -113,6 +113,7 @@ if (schriftKnoepfe.length) {
 
 // „Seite ausdrucken“ – mit data-drucken="id" nur dieser Abschnitt (plus Kontakt im Fuß)
 var druckZiel = null;
+var mitTouch = "ontouchstart" in window;
 function druckTeilAufheben() {
   document.documentElement.classList.remove("druck-teil");
   if (druckZiel) druckZiel.classList.remove("druck-ziel");
@@ -130,10 +131,14 @@ document.querySelectorAll("[data-drucken]").forEach(function (knopf) {
     }
     window.print();
     // Manche Browser feuern „afterprint“ nicht zuverlässig
-    setTimeout(druckTeilAufheben, 1000);
+    if (!mitTouch) setTimeout(druckTeilAufheben, 1000);
   });
 });
-window.addEventListener("afterprint", druckTeilAufheben);
+// Handy und Tablet melden „afterprint“ schon, während das Druck-Fenster noch offen ist (iPhone: WebKit-Fehler 245171).
+// Dort gilt die Auswahl deshalb, bis jemand die Seite wieder antippt.
+(mitTouch ? ["touchstart", "mousedown", "keydown"] : ["afterprint"]).forEach(function (art) {
+  window.addEventListener(art, druckTeilAufheben, true);
+});
 
 // „Text kopieren“: data-kopieren="id" legt den Text dieses Kastens in die Zwischenablage
 document.querySelectorAll("[data-kopieren]").forEach(function (knopf) {

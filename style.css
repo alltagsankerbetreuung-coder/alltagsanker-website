@@ -2111,7 +2111,7 @@ main > section:not([class]) { padding-block: var(--folge); }
   .hero-bild, .seiten-kopf-bild, .besuch-bild, .leistung-bild, .abschluss-fels, .karte, .js .nur-js, .js .knopf-text.nur-js,
   .person-eintrag::before, .faq-sprung, .fuss-raster > div:not(.fuss-marke) { display: none !important; }
 
-  .kopf { position: static; border: 0; }
+  .kopf { position: static; border: 0; background: none !important; }
   .kopf-innen { min-height: 0; padding: 0 0 6mm; }
   .kopf-logo { flex: none; }
   .kopf-logo img { width: auto !important; height: 14mm !important; }
@@ -2130,7 +2130,7 @@ main > section:not([class]) { padding-block: var(--folge); }
   .schritt-ziffer { font-size: 24pt; }
 
   section, .kapitel, .folge, .flaeche-navy, .band, .flaeche-sand, .flaeche-weiss, .flaeche-salbei, .fuss, .seiten-kopf {
-    padding-block: 5mm 2mm !important;
+    padding-block: 4mm 1mm !important;
     background: #fff !important;
     color: #000 !important;
     border: 0 !important;
@@ -2158,7 +2158,8 @@ main > section:not([class]) { padding-block: var(--folge); }
   .seiten-kopf .seiten-kopf-text { padding-bottom: 0 !important; }
   .spalten { row-gap: 5mm; }
   .besuch-liste li, .nummern li { padding-block: 1.5mm; }
-  .kontakt-angaben > li { padding-block: 2.5mm; }
+  .kontakt-angaben > li { padding-block: 1.5mm; }
+  .kontakt-angaben > li:has([href="#rueckruf"]) { display: none; }
 
   /* Kontakt: Aus dem Anruf-Knopf wird auf dem Papier die große Telefonnummer */
   .kontakt-schnell .btn {
@@ -2179,37 +2180,30 @@ main > section:not([class]) { padding-block: var(--folge); }
   .fragen-liste summary::before, .fragen-liste summary::after,
   .faq-group summary::before, .faq-group summary::after { display: none; }
 
-  /* Fuß als schmale Zeile: Logo, Anschrift und Telefon nebeneinander. So bleibt kein letztes Blatt nur für die Adresse. */
-  .fuss { margin-top: 0; padding-block: 2mm 0 !important; border-top: 1px solid #000 !important; break-inside: avoid; }
+  /* Fuß als schmale Zeile: links die Anschrift, daneben Telefon und E-Mail. So bleibt kein letztes Blatt nur für die Adresse. */
+  .fuss { margin-top: 0; padding-block: 2mm !important; border-top: 1px solid #000 !important; break-inside: avoid; }
   .fuss-raster { display: block; padding-block: 0 !important; }
-  .fuss-marke { display: flex; gap: 7mm; }
   .fuss-marke > p, .fuss-leiste { display: none; }
-  .fuss-marke > .fuss-adresse {
-    width: 81mm;
-    margin-top: 0;
-    columns: 2;
-    column-gap: 5mm;
-    font-size: 10pt;
-    line-height: 1.35;
-    white-space: nowrap;
-  }
-  .fuss-adresse a, .fuss-logo { min-height: 0; }
+  .fuss-marke > .fuss-adresse { position: relative; margin-top: 0; font-size: 10pt; line-height: 1.35; }
+  .fuss-adresse a { position: absolute; top: 0; left: 42mm; min-height: 0; }
   .fuss-adresse a[href^="tel:"] { font-size: 12pt; font-weight: 700; }
-  .fuss-logo img { content: url("images/logo-kurz.svg"); width: 38mm; }
+  .fuss-adresse a[href^="mailto:"] { top: 5.5mm; }
+  .fuss-adresse a + br { display: none; }
   .karte-orte li { color: #000; }
 
   /* Entlastungsbetrag: Den Rechner nur drucken, wenn ein Ergebnis dasteht */
   .rechner-abschnitt:not(.hat-ergebnis), .rechner-abschnitt .kopf-block > p { display: none !important; }
+  .rechner-abschnitt { break-inside: avoid; }
   .rechner-raster { display: block; }
   .rechner-ergebnis { position: static; margin-top: 0; }
   .rechner-ergebnis, .frist { break-inside: avoid; border: 1px solid #999 !important; background: #fff !important; }
   .frist-betrag, .ergebnis-satz { color: #000; font-size: 14pt; }
-  .fristen { grid-template-columns: repeat(2, minmax(0, 1fr)); break-inside: avoid; }
   /* Überschrift und Inhalt auf derselben Seite halten */
   [aria-labelledby="wofuer-titel"] { break-inside: avoid; }
 
   /* Pflegegrad beantragen: Den Mustertext als Brief drucken, ohne unseren Kopf und Fuß. Das Tagebuch bekommt leere Zeilen und füllt ein Blatt. */
-  .muster { max-width: none; padding: 0; border: 0; break-inside: avoid; }
+  .muster { max-width: none; padding: 0; border: 0; }
+  .druck-blatt { break-inside: avoid; }
   .luecke { height: 6mm; border-color: #000; }
   html:not(.druck-teil) .muster p { margin-bottom: 2mm; }
   html.druck-teil .luecke { height: 9mm; }
@@ -2217,9 +2211,8 @@ main > section:not([class]) { padding-block: var(--folge); }
   .tagebuch th { background: #fff; color: #000; }
   .tagebuch th, .tagebuch td { border-color: #000; }
   .tagebuch tr { break-inside: avoid; }
-  .stellen { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5mm; }
   .stellen > li { break-inside: avoid; }
-  html.druck-teil .nur-tagebuch td { height: 10mm; }
+  html.druck-teil .nur-tagebuch td { height: 9mm; }
   html.druck-teil .tagebuch tr.nur-bild { display: none; }
   html.druck-teil p.nur-tagebuch { display: block; }
   .tagebuch + p.nur-tagebuch { margin-top: 3mm; }
@@ -2227,8 +2220,47 @@ main > section:not([class]) { padding-block: var(--folge); }
   html.druck-teil:has(.druck-brief.druck-ziel) .kopf, html.druck-teil:has(.druck-blatt.druck-ziel) .fuss,
   .druck-brief.druck-ziel :is(.kopf-block, .note, .kopiert) { display: none !important; }
 
+  /* Safari (iPhone, iPad, Mac) schneidet in Rastern die Zeile am Blattende durch und rechnet beim Drucken mit der Breite des Fensters.
+     Auf dem Papier steht deshalb alles untereinander, nur kurze Einträge nebeneinander. */
+  .raster, .bento, .bento > li, .kachel, .leistungen-liste, .leistungen-liste > li, .leistung, .spalten, .abgrenzung-raster, .abgrenzung-schluss, .personen, .zwei-wege,
+  .schritte, .bereitlegen, .bereitlegen-liste, .fachstellen, .contact-grid, .ruhig, .saetze, .fakten, .region-zeile, .job-fakten, .preis-zeile, .fristen { display: block !important; }
+  :is(.raster, .bento, .kachel, .leistungen-liste, .spalten, .abgrenzung-raster, .personen, .zwei-wege, .fachstellen, .contact-grid, .ruhig, .bereitlegen) > * + * { margin-top: 4mm !important; }
+  .stellen > li, .frist, .abgrenzung-raster > * { width: 31%; margin: 0 1.5% 4mm 0 !important; vertical-align: top; }
+  .abgrenzung-raster > * { width: 48%; }
+  .stellen > li, .abgrenzung-raster > * { display: inline-block; }
+  .frist { display: inline-grid; }
+  .schritte li { display: grid; grid-template-columns: 14mm minmax(0, 1fr); column-gap: 0; padding-block: 3mm; }
+  .schritte .schritt-ziffer { grid-row: 1 / span 2; margin: 0; font-size: 24pt; }
+  .liste-zeichen li, .bereitlegen-liste li, .fakten li, .job-fakten li, .link-liste li, .saetze li, .heisst { break-inside: avoid; }
+  /* Punkte als Rand, weil Browser farbige Flächen meist nicht drucken */
+  .fakten li::before, .bereitlegen-liste li::before { width: 0; height: 0; border: 3px solid #000; background: none; }
+  /* Bilder lädt Safari erst beim Blättern. Ein fehlendes Bild ließe eine große Lücke. */
+  main img, .fuss-logo { display: none !important; }
+  /* Keine Überschrift allein am Blattende: Der unsichtbare Kasten hält Platz für die Zeilen darunter, weil Safari „break-after: avoid“ nicht kennt */
+  h2::after, h3::after, .marke::after { content: ""; display: block; height: 36mm; margin-bottom: -36mm; }
+  h3::after { height: 22mm; margin-bottom: -22mm; }
+  .marke { display: block; break-inside: avoid; }
+  .marke::before { display: none; }
+  /* Gleiche Ränder, Größen und Abstände, egal wie breit das Fenster ist */
+  .container { max-width: none; padding-inline: 0 !important; }
+  p { max-width: 158mm !important; margin-bottom: 0.8em; }
+  p, li { orphans: 3; widows: 3; }
+  h1 { max-width: none !important; font-size: 26pt !important; }
+  h2 { font-size: 18pt !important; }
+  h3, summary, .spalten h2 { max-width: none !important; font-size: 14pt !important; }
+  .kachel, .zwei-wege > li, .abgrenzung-raster > * { padding: 0 !important; border-left: 0 !important; }
+  .heisst { padding: 2mm 0 0 !important; border: 0 !important; border-top: 1px solid #999 !important; }
+  .abgrenzung, .einsatz, .job-zeile, .ruhig-abstand, .abgrenzung-seite + .region-zeile, .text-page h2, .legal h2 { margin-top: 5mm; }
+  .leistung { padding-block: 0 3mm; }
+  .leistung + .leistung { padding-top: 4mm; }
+  .bereitlegen { margin-top: 5mm; padding-block: 3mm; }
+  .saetze li { padding-block: 1mm; background: none; }
+  .faq-group { margin-bottom: 4mm; }
+  summary { min-height: 0 !important; padding: 2mm 0 0.5mm !important; }
+  .antwort { padding: 0 0 2mm !important; }
+
   /* Nur einen Abschnitt drucken (z. B. „Für Angehörige“): Rest ausblenden, Kontakt bleibt */
-  html.druck-teil main > :not(.druck-ziel), html.druck-teil .fuss-logo { display: none !important; }
+  html.druck-teil main > :not(.druck-ziel) { display: none !important; }
   html.druck-teil .druck-ziel { padding-top: 0 !important; }
 }
 
