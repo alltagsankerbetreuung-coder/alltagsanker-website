@@ -59,6 +59,7 @@
         titel: "Für einen neuen Pflegegrad 1 gibt es den Entlastungsbetrag nicht mehr.",
         zeilen: [],
         saetze: [
+          "Haben Sie den Antrag noch 2026 gestellt? Dann fragen Sie Ihre Pflegekasse, was für Sie gilt.",
           "Unsere Betreuung können Sie selbst bezahlen.",
           "Wird es schlechter? Dann können Sie einen höheren Pflegegrad beantragen. Damit gibt es bis zu " + euro(VIERTELJAHR) + " je Vierteljahr."
         ],
@@ -79,6 +80,7 @@
     var summe = 0;
     var halbjahr = ab <= 20270630;            // so lange lässt sich Geld aus 2026 noch nutzen
 
+    if (angaben.grad === "1" && angaben.seit === "2026") satz.push("Haben Sie den Bescheid erst 2027 bekommen? Dann fragen Sie Ihre Pflegekasse, ob das auch für Sie gilt.");
     if (halbjahr && angaben.seit !== "2027") {
       var voll = MONAT_2026 * (angaben.seit === "vorher" ? 12 : 13 - angaben.monat);
       var rest = angaben.genutzt === "alles" ? 0 : angaben.genutzt === "teil" ? Math.max(0, voll - angaben.betrag) : voll;
