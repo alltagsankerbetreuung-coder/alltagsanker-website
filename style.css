@@ -1760,6 +1760,7 @@ ul.crosses li::after {
 }
 .nummern h3 { margin: 0 0 0.25rem; font-size: 1.375rem; }
 .nummern p { margin: 0; }
+.nummern p + p { margin-top: 0.5rem; }
 
 /* Lange Wörter in der Überschrift („Seniorenbetreuung“, „Entlastungsbetrag“) passen auch auf ein schmales Handy, in jeder Schriftgröße */
 @media screen and (max-width: 29.99em) {
@@ -2202,7 +2203,10 @@ main > section:not([class]) { padding-block: var(--folge); }
   [aria-labelledby="wofuer-titel"] { break-inside: avoid; }
 
   /* Pflegegrad beantragen: Den Mustertext als Brief drucken, ohne unseren Kopf und Fuß. Das Tagebuch bekommt leere Zeilen und füllt ein Blatt. */
-  .muster { max-width: none; padding: 0; border: 0; }
+  .muster { max-width: none; padding: 0; border: 0; break-inside: avoid; }
+  html:not(.druck-teil) .druck-brief { break-inside: auto; }
+  .muster-wege, .kopiert { display: none !important; }
+  .druck-brief .note { margin-top: 3mm; break-inside: avoid; }
   .druck-blatt { break-inside: avoid; }
   .luecke { height: 6mm; border-color: #000; }
   html:not(.druck-teil) .muster p { margin-bottom: 2mm; }
