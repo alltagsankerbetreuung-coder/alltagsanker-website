@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://alltagsfels.de/images/vorschau.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Alltagsfels: Jemand, auf den Verlass ist. Alltagsbetreuung in Bottrop und Umgebung." />
+  <meta property="og:image:alt" content="Logo von Alltagsfels: Auf einem Berg reicht ein Mensch dem anderen die Hand." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#2b3328" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -146,10 +146,13 @@
         </div>
         <div class="field">
           <label for="nachricht">Ihre Nachricht <span class="optional">(freiwillig)</span></label>
-          <textarea id="nachricht" name="Nachricht" rows="6" maxlength="4000" placeholder="Zum Beispiel: Ich suche Unterstützung für meine Oma in Gladbeck."></textarea>
+          <div class="feld-hinweis" id="nachricht-hinweis">
+            <p>Wann erreichen wir Sie am besten? Schreiben Sie es gern dazu.</p>
+            <p>Bitte schreiben Sie keine Angaben zur Gesundheit oder zum Pflegegrad in die Nachricht. Das besprechen wir lieber persönlich.</p>
+          </div>
+          <textarea id="nachricht" name="Nachricht" rows="6" maxlength="4000" aria-describedby="nachricht-hinweis" placeholder="Zum Beispiel: Ich suche Unterstützung für meine Oma in Gladbeck."></textarea>
         </div>
         <div class="form-hints">
-          <p>Bitte schreiben Sie keine Angaben zur Gesundheit oder zum Pflegegrad in die Nachricht. Das besprechen wir lieber persönlich.</p>
           <p>Mit dem Absenden werden Ihre Angaben an uns übermittelt. Mehr dazu in unserer <a href="datenschutz">Datenschutzerklärung</a>.</p>
         </div>
         <div class="senden-fehler" role="alert" tabindex="-1" hidden>
