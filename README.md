@@ -64,7 +64,7 @@ Später:
 
 ## Formulare
 
-Beide Formulare schicken per `fetch` an die eigene Web-App (Google Apps Script im Firmenkonto). Die Web-App prüft die Angaben und schickt sie als E-Mail ins eigene Postfach. Kein Fremddienst, nichts wird gespeichert. Bis die Adresse eingetragen ist, zeigt das Formular beim Absenden einen Hinweis mit der E-Mail-Adresse, und es verlässt nichts die Seite. Ohne JavaScript wird das Formular normal abgeschickt; dann zeigt Google eine einfache Bestätigungsseite.
+Beide Formulare schicken per `fetch` an die eigene Web-App (Google Apps Script im Firmenkonto). Die Web-App prüft die Angaben und schickt sie als E-Mail ins eigene Postfach. Kein Fremddienst, nichts wird gespeichert. Bis die Adresse eingetragen ist, zeigt das Formular beim Absenden einen Hinweis mit der E-Mail-Adresse, und es verlässt nichts die Seite. Dauert das Senden länger als 10 Sekunden, erscheint ein Hinweis mit der Telefonnummer; nach 60 Sekunden bricht es mit einer Meldung ab. Ohne JavaScript wird das Formular normal abgeschickt; dann zeigt Google eine einfache Bestätigungsseite.
 
 ## Lokal ansehen
 

@@ -200,6 +200,14 @@ document.querySelectorAll("form.contact-form").forEach(function (form) {
   var sendeFehler = form.querySelector(".senden-fehler");
   var sendeGrund = form.querySelector(".senden-grund");
   var button = form.querySelector('button[type="submit"]');
+  var dauert = form.querySelector(".senden-dauert p");
+  var hinweisUhr, endeUhr;
+
+  function uhrenAus() {
+    clearTimeout(hinweisUhr);
+    clearTimeout(endeUhr);
+    if (dauert) dauert.hidden = true;
+  }
 
   function erreichbarPruefen() {
     if (!mail || !telefon || !fehler) return true;
@@ -218,6 +226,7 @@ document.querySelectorAll("form.contact-form").forEach(function (form) {
   });
 
   function sendenFehlgeschlagen(grund) {
+    uhrenAus();
     knopfSetzen(button, false);
     if (!sendeFehler) return;
     if (sendeGrund) sendeGrund.textContent = grund || "";
@@ -247,22 +256,35 @@ document.querySelectorAll("form.contact-form").forEach(function (form) {
       sendenFehlgeschlagen("Das Formular wird gerade eingerichtet.");
       return;
     }
+    if (navigator.onLine === false) {
+      sendenFehlgeschlagen("Ihr Gerät hat gerade keine Verbindung zum Internet.");
+      return;
+    }
+    // Schlechtes Netz: nach 10 Sekunden einen Hinweis zeigen, nach 60 Sekunden aufhören
+    var abbruch = window.AbortController ? new AbortController() : null;
+    var zuLangsam = false;
+    hinweisUhr = setTimeout(function () { if (dauert) dauert.hidden = false; }, 10000);
+    endeUhr = setTimeout(function () {
+      zuLangsam = true;
+      if (abbruch) abbruch.abort();
+    }, 60000);
     var daten = new URLSearchParams(new FormData(form));
     daten.set("antwort", "json");
-    fetch(form.action, { method: "POST", body: daten, credentials: "omit", referrerPolicy: "origin" })
+    fetch(form.action, { method: "POST", body: daten, credentials: "omit", referrerPolicy: "origin", signal: abbruch ? abbruch.signal : undefined })
       .then(function (antwort) {
         if (!antwort.ok) throw new Error("HTTP " + antwort.status);
         return antwort.json();
       })
       .then(function (ergebnis) {
         if (ergebnis && ergebnis.ok === true) {
+          uhrenAus();
           window.location.href = new URL(form.getAttribute("data-danke") || "danke", window.location.href).href;
         } else {
           sendenFehlgeschlagen(ergebnis && typeof ergebnis.fehler === "string" ? ergebnis.fehler : "");
         }
       })
       .catch(function () {
-        sendenFehlgeschlagen("");
+        sendenFehlgeschlagen(zuLangsam ? "Die Verbindung ist gerade sehr langsam." : "");
       });
   });
 });

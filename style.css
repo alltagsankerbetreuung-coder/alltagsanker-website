@@ -1473,6 +1473,9 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 600; }
 .senden-fehler a { overflow-wrap: anywhere; }
 .senden-fehler:focus { outline: 3px solid var(--navy); outline-offset: 3px; }
 .senden-fehler[hidden] { display: none; }
+/* Senden dauert länger als sonst (schlechtes Netz): Hinweis unter dem Knopf */
+.senden-dauert p { margin: 1rem 0 0; padding-left: 0.9rem; border-left: 5px solid var(--sonne); font-weight: 600; }
+.senden-dauert p[hidden] { display: none; }
 
 /* Rückruf: „Lieber zurückrufen lassen“ springt zum Anfang des Formulars, das Telefonfeld ist hervorgehoben */
 .sprungziel { position: absolute; margin-top: -2.5rem; }
