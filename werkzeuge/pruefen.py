@@ -275,7 +275,7 @@ def pruefe_dateien(seiten, start):
         for k in regel["headers"]:
             if regel["source"] == "/(.*)":
                 kopf[k["key"]] = k["value"]
-            if k["key"] == "X-Robots-Tag":
+            if k["key"] == "X-Robots-Tag" and regel["source"] == "/(.*)":
                 sperre = True
     for pflicht in ("Content-Security-Policy", "X-Content-Type-Options", "Referrer-Policy", "X-Frame-Options", "Permissions-Policy"):
         if pflicht not in kopf:

@@ -867,6 +867,7 @@ main > section { overflow-x: clip; }
   list-style: none;
 }
 .weiche-liste li { margin: 0; }
+.weiche-orte { max-width: 46rem; margin: 1.5rem 0 0; }
 .weiche-karte {
   position: relative;
   display: grid;
@@ -917,6 +918,15 @@ main > section { overflow-x: clip; }
   transition: transform 0.15s ease;
 }
 .weiche-karte:hover .weiche-pfeil { transform: rotate(90deg) translateX(3px); }
+/* Wenig Platz für die Schrift (kleines Handy oder große Schrift): Symbol und Pfeil oben, der Text darunter
+   über die ganze Breite. Sonst stößt „Angehörigen“ an den Pfeil. rem richtet sich hier nach der gewählten Schrift. */
+.weiche-liste { container-type: inline-size; }
+@container (max-width: 18.5rem) {
+  .weiche-karte { grid-template-columns: minmax(0, 1fr) auto; }
+  .weiche-karte .icon-gross { grid-row: 1; margin: 0 0 0.35rem; }
+  .weiche-karte .weiche-pfeil { grid-column: 2; grid-row: 1; }
+  .weiche-karte .weiche-titel, .weiche-karte .weiche-text { grid-column: 1 / -1; }
+}
 /* Ab 1024 px drei Karten nebeneinander: Icon oben, Pfeil unten rechts */
 @media (min-width: 64em) {
   .weiche-liste { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spalte-gap); }
@@ -1566,6 +1576,14 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 600; }
   font-weight: 600;
   line-height: 1;
   cursor: pointer;
+}
+.schrift-schalter button { flex: none; }
+/* Wenig Platz: „Schrift größer:“ in eine eigene Zeile, die drei Knöpfe bleiben nebeneinander */
+.menue-schrift { container-type: inline-size; }
+@media (max-width: 36em) { .fuss-werkzeuge > li:nth-child(2) { flex: 1 0 100%; container-type: inline-size; } }
+@container (max-width: 18rem) {
+  .schrift-schalter { flex-wrap: wrap; }
+  .schrift-schalter > span[id], .schrift-schalter > span[aria-hidden] { flex-basis: 100%; margin: 0; }
 }
 .schrift-schalter button:nth-of-type(1) { font-size: 1rem; }
 .schrift-schalter button:nth-of-type(2) { font-size: 1.125rem; }
