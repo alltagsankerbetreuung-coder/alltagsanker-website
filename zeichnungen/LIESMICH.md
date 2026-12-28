@@ -14,7 +14,7 @@ Alle Zeichnungen auf der Website (Alltagsszenen, Karte, Wegweiser) entstehen aus
 
 - `kit.py`: Farben, Köpfe, Kleidung und Grundformen
 - `figuren.py`: Haltungen (sitzend, stehend, Oberkörper)
-- `teile.py`: Möbel und Gegenstände (Tisch, Sessel, Fenster, Tetraeder, Förderturm …)
+- `teile.py`: Möbel und Gegenstände (Tisch, Sessel, Fenster, Tetraeder …)
 - `szenen.py`: die einzelnen Bilder; die Liste `ALLE` ordnet jedem Dateinamen eine Szene zu
 - `karte.py`: Karte des Einsatzgebiets. Die Orte liegen nach echten Koordinaten um Bottrop, 20 km = 230 Pixel. Die Ortsnamen stehen nicht im Bild, sondern als Text darüber (`.karte-orte` in `style.css`).
 
