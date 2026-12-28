@@ -210,9 +210,8 @@ def mitarbeiten():
 
 def ueber():
     o = circle(452, 118, 40, fill=SONNE)
-    o += path('M40 300 C150 300 210 210 300 190 C360 178 420 236 480 268 C530 292 570 300 600 300 L600 470 L40 470 Z', fill=SALBEI_D)
+    o += path('M40 300 C140 296 176 193 256 193 L352 193 C424 193 474 292 600 304 L600 470 L40 470 Z', fill=SALBEI_D)
     o += tetraeder(304, 192, 88, color=NAVY, w=2.6)
-    o += foerderturm(470, 330, h=120, color=NAVY, w=2.6)
     o += path('M40 334 C200 312 420 316 600 330 L600 470 L40 470 Z', fill=SALBEI_M)
     o += zechenhaus(150, 412, w=96, h=72) + zechenhaus(256, 414, w=96, h=72, dach=BLUE) + zechenhaus(362, 412, w=96, h=72)
     o += baum(456, 412, h=110) + baum(530, 414, h=90)
