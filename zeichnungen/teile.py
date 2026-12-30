@@ -15,7 +15,7 @@ def tetraeder(x, y, h, color=NAVY, w=1.6):
     """Bottroper Tetraeder auf der Halde, Spitze bei (x, y-h), Fuß bei y."""
     b = h * 0.62
     pts = [(x - b, y), (x, y - h), (x + b, y)]
-    o = path(f"M{P(*pts)} Z M{P((x, y - h))} L{P((x - b * 0.25, y))} M{P((x, y - h))} L{P((x + b * 0.35, y))}", stroke=color, w=w)
+    o = path(f"M{P(*pts)} Z M{P((x, y - h))} L{P((x - b * 0.32, y))} M{P((x, y - h))} L{P((x + b * 0.32, y))}", stroke=color, w=w)
     o += path(f"M{P((x - b * 0.62, y - h * 0.38))} L{P((x + b * 0.62, y - h * 0.38))} M{P((x - b * 0.3, y - h * 0.7))} L{P((x + b * 0.3, y - h * 0.7))}", stroke=color, w=w * 0.8)
     return o
 
@@ -121,9 +121,9 @@ def huegel_aussicht(x, y, w, h, tetra=True, sonne=True):
     o = ''
     if sonne:
         o += circle(x + w * 0.74, y + h * 0.34, h * 0.2, fill=SONNE)
+    if tetra:                                                  # vor der Halde gezeichnet: der Fuß steckt in der Kuppe
+        o += tetraeder(x + w * 0.4, y + h * 0.57, h * 0.28, color=NAVY, w=1.5)
     o += path(f"M{P((x - 5, y + h * 0.78))} C{P((x + w * 0.25, y + h * 0.5), (x + w * 0.55, y + h * 0.48), (x + w + 5, y + h * 0.66))} L{P((x + w + 5, y + h + 5), (x - 5, y + h + 5))} Z", fill=SALBEI_M)
-    if tetra:
-        o += tetraeder(x + w * 0.42, y + h * 0.53, h * 0.26, color=NAVY, w=1.5)
     o += path(f"M{P((x - 5, y + h * 0.9))} C{P((x + w * 0.3, y + h * 0.78), (x + w * 0.7, y + h * 0.82), (x + w + 5, y + h * 0.76))} L{P((x + w + 5, y + h + 5), (x - 5, y + h + 5))} Z", fill=SALBEI_D)
     return o
 
@@ -352,21 +352,6 @@ def ziegelwand(x, y, w, h, color='#b65a3f', fuge='#9c4a33', reihe=16, stein=40):
         yy += reihe
         k += 1
     o += path(d, stroke=fuge, w=1.6)
-    return o
-
-
-def foerderturm(x, Y, h=150, color=NAVY, w=2.2):
-    """Fördergerüst (Zeche), Fuß bei Y."""
-    b = h * 0.32
-    o = path(f"M{P((x - b, Y))} L{P((x - b * 0.3, Y - h))} L{P((x + b * 0.3, Y - h))} L{P((x + b, Y))}", stroke=color, w=w)
-    o += path(f"M{P((x - b * 0.3, Y - h))} L{P((x + b * 1.4, Y - h * 0.15))}", stroke=color, w=w)
-    for t in (0.25, 0.5, 0.75):
-        xl = x - b + (b * 0.7) * t
-        xr = x + b - (b * 0.7) * t
-        o += path(f"M{P((xl, Y - h * t))} L{P((xr, Y - h * t))}", stroke=color, w=w * 0.8)
-    o += path(f"M{P((x - b, Y))} L{P((x + b * 0.3 * 0.5, Y - h * 0.5))} L{P((x - b * 0.65, Y - h * 0.5))} L{P((x + b * 0.3, Y - h))}", stroke=color, w=w * 0.7)
-    o += circle(x - b * 0.12, Y - h - 8, 9, stroke=color, w=w)
-    o += circle(x + b * 0.32, Y - h - 8, 9, stroke=color, w=w)
     return o
 
 
