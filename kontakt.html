@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no" />
   <title>Kontakt: kostenloses Erstgespräch anfragen – Alltagsfels</title>
   <meta name="description" content="Schreiben Sie uns: Alltagsbetreuung in Bottrop und Umgebung. Wir melden uns persönlich bei Ihnen. Erstgespräch kostenlos." />
   <link rel="canonical" href="https://alltagsfels.de/kontakt" />
@@ -15,7 +16,7 @@
   <meta property="og:image" content="https://alltagsfels.de/images/vorschau.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Alltagsfels: Jemand, auf den Verlass ist. Alltagsbetreuung in Bottrop und Umgebung." />
+  <meta property="og:image:alt" content="Logo von Alltagsfels: Auf einem Berg reicht ein Mensch dem anderen die Hand." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#2b3328" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -29,6 +30,12 @@
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+  <aside class="kopf-zeile" aria-label="Telefon und Schriftgröße">
+    <div class="container">
+      <p>Rufen Sie uns an: <a href="tel:+4920417230741">02041 7230741</a> <span class="kopf-zeiten">(Montag bis Freitag, 8&nbsp;bis&nbsp;16&nbsp;Uhr)</span></p>
+      <div class="nur-js"><div class="schrift-schalter" role="group" aria-label="Schriftgröße"><span aria-hidden="true">Schrift größer:</span><button type="button" data-schrift="1" aria-pressed="true">A<span class="nur-vorlesen"> normal</span></button><button type="button" data-schrift="2" aria-pressed="false">A+<span class="nur-vorlesen"> größer</span></button><button type="button" data-schrift="3" aria-pressed="false">A++<span class="nur-vorlesen"> am größten</span></button></div></div>
+    </div>
+  </aside>
   <header class="kopf">
     <div class="container kopf-innen">
       <a class="kopf-logo" href="./"><img src="images/logo-kurz.svg" alt="Alltagsfels, zur Startseite" width="586" height="143" /></a>
@@ -47,9 +54,10 @@
           <li class="menue-jobs"><a href="mitarbeiten">Jobs</a></li>
         </ul>
         <div class="menue-extra">
+          <div class="nur-js menue-schrift"><div class="schrift-schalter" role="group" aria-label="Schriftgröße"><span aria-hidden="true">Schrift größer:</span><button type="button" data-schrift="1" aria-pressed="true">A<span class="nur-vorlesen"> normal</span></button><button type="button" data-schrift="2" aria-pressed="false">A+<span class="nur-vorlesen"> größer</span></button><button type="button" data-schrift="3" aria-pressed="false">A++<span class="nur-vorlesen"> am größten</span></button></div></div>
           <a class="btn" href="kontakt">Kostenloses Erstgespräch anfragen</a>
-          <p>Oder per E-Mail: <a href="mailto:info@alltagsfels.de">info@alltagsfels.de</a></p>
           <p>Oder anrufen: <a href="tel:+4920417230741">02041 7230741</a></p>
+          <p>Oder per E-Mail: <a href="mailto:info@alltagsfels.de">info@alltagsfels.de</a></p>
         </div>
       </nav>
       <a class="btn btn-klein btn-kopf" href="kontakt">Erstgespräch</a>
@@ -62,7 +70,13 @@
     <div class="container raster seiten-kopf-raster">
       <div class="seiten-kopf-text">
         <h1 id="seiten-titel">Lernen wir uns kennen</h1>
-        <p class="lead">Wir freuen uns auf Ihre Nachricht. Unverbindlich und persönlich.</p>
+        <p class="lead">Rufen Sie uns an oder schreiben Sie uns. Unverbindlich und persönlich.</p>
+        <div class="kontakt-schnell">
+          <a class="btn" href="tel:+4920417230741"><svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#i-telefon"/></svg>Anrufen: <span class="nummer">02041 7230741</span></a>
+          <p>Montag bis Freitag, 8&nbsp;bis&nbsp;16&nbsp;Uhr</p>
+          <p>Geht niemand ans Telefon? Nennen Sie auf dem Anrufbeantworter Ihren Namen und Ihre Nummer. Wir rufen zurück.</p>
+          <a class="pfeil-link" href="#anfrage">Lieber schreiben <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#i-pfeil"/></svg></a>
+        </div>
       </div>
       <div class="seiten-kopf-bild"><img src="images/kontakt-telefon.svg" alt="Zeichnung: Eine ältere Dame sitzt im Sessel und telefoniert." width="640" height="462" fetchpriority="high" /></div>
     </div>
@@ -79,22 +93,22 @@
     <div class="container contact-grid">
       <ul class="kontakt-angaben">
         <li>
-          <h2>Telefon</h2>
-          <p><a class="tel-link" href="tel:+4920417230741">02041 7230741</a></p>
-          <p>Montag bis Freitag, 8&nbsp;bis&nbsp;16&nbsp;Uhr</p>
-        </li>
-        <li>
           <h2>E-Mail</h2>
           <p><a class="mail-link" href="mailto:info@alltagsfels.de">info<wbr />@alltagsfels.de</a></p>
         </li>
         <li>
           <h2>Rückruf</h2>
-          <p>Lieber telefonieren? Geben Sie im Formular Ihre Nummer an, dann rufen wir Sie an.</p>
-          <a class="pfeil-link" href="#rueckruf">Zum Feld für Ihre Telefonnummer <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#i-pfeil"/></svg></a>
+          <p>Sollen wir Sie anrufen? Dann reichen im Formular Ihr Name und Ihre Telefonnummer.</p>
+          <a class="pfeil-link" href="#rueckruf">Rückruf anfragen <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#i-pfeil"/></svg></a>
         </li>
         <li>
           <h2>Einsatzgebiet</h2>
           <p>Bottrop mit Kirchhellen, Gladbeck, Oberhausen, Gelsenkirchen, Herne und Essen-Nord.</p>
+        </li>
+        <li>
+          <h2>Büro</h2>
+          <p>Batenbrockstraße 66, 46238 Bottrop</p>
+          <p>Sie möchten zu uns kommen? Rufen Sie bitte vorher an.</p>
         </li>
         <li>
           <h2>So geht es weiter</h2>
@@ -105,8 +119,9 @@
         </li>
       </ul>
       <form class="contact-form" id="anfrage" action="https://script.google.com/macros/s/AKfycbw7gGb74VhhN5qn1tZ-3dNXT_q_tFCQuEctmCg3e3l9tt-GozbigzDP3H-HdC86wmENrQ/exec" method="POST" accept-charset="UTF-8" data-danke="danke">
+        <span class="sprungziel" id="rueckruf"></span>
         <h2 class="form-title">Schreiben Sie uns</h2>
-        <p class="form-intro">Felder mit <span class="req">*</span> brauchen wir, um Ihnen zu antworten.</p>
+        <p class="form-intro">Felder mit <span class="req">*</span> brauchen wir, um Ihnen zu antworten. Für einen Rückruf reichen Ihr Name und Ihre Telefonnummer.</p>
         <input type="hidden" name="art" value="anfrage" />
         <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div class="field">
@@ -117,7 +132,7 @@
           <legend>Wie dürfen wir Sie erreichen?</legend>
           <p class="feld-hinweis" id="erreichbar-hinweis">Bitte geben Sie Telefon oder E-Mail an. Eines von beiden reicht.</p>
           <p class="feld-fehler erreichbar-fehler" role="alert" hidden>Bitte geben Sie Ihre Telefonnummer oder Ihre E-Mail-Adresse an.</p>
-          <div class="field" id="rueckruf">
+          <div class="field feld-telefon">
             <label for="telefon">Ihre Telefonnummer <span class="optional">(für einen Rückruf)</span></label>
             <input type="tel" id="telefon" name="Telefon" autocomplete="tel" inputmode="tel" maxlength="40" aria-describedby="erreichbar-hinweis" />
           </div>
@@ -132,10 +147,13 @@
         </div>
         <div class="field">
           <label for="nachricht">Ihre Nachricht <span class="optional">(freiwillig)</span></label>
-          <textarea id="nachricht" name="Nachricht" rows="6" maxlength="4000" placeholder="Zum Beispiel: Ich suche Unterstützung für meine Oma in Gladbeck."></textarea>
+          <div class="feld-hinweis" id="nachricht-hinweis">
+            <p>Wann erreichen wir Sie am besten? Schreiben Sie es gern dazu.</p>
+            <p>Bitte schreiben Sie keine Angaben zur Gesundheit oder zum Pflegegrad in die Nachricht. Das besprechen wir lieber persönlich.</p>
+          </div>
+          <textarea id="nachricht" name="Nachricht" rows="6" maxlength="4000" aria-describedby="nachricht-hinweis" placeholder="Zum Beispiel: Ich suche Unterstützung für meine Oma in Gladbeck."></textarea>
         </div>
         <div class="form-hints">
-          <p>Bitte schreiben Sie keine Angaben zur Gesundheit oder zum Pflegegrad in die Nachricht. Das besprechen wir lieber persönlich.</p>
           <p>Mit dem Absenden werden Ihre Angaben an uns übermittelt. Mehr dazu in unserer <a href="datenschutz">Datenschutzerklärung</a>.</p>
         </div>
         <div class="senden-fehler" role="alert" tabindex="-1" hidden>
@@ -143,6 +161,7 @@
           <p>Bitte versuchen Sie es gleich noch einmal. Oder rufen Sie uns an: <a href="tel:+4920417230741">02041 7230741</a>. Oder schreiben Sie uns eine E-Mail an <a class="mail-link" href="mailto:info@alltagsfels.de">info<wbr />@alltagsfels.de</a>.</p>
         </div>
         <button type="submit" class="btn"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3 10 14"/><path d="M21 3 14.5 21l-4.5-7-7-4.5z"/></svg> Nachricht senden</button>
+        <div class="senden-dauert" role="status"><p hidden>Das Senden dauert gerade etwas länger. Bitte lassen Sie die Seite offen. Sie können uns auch anrufen: <a class="tel-link" href="tel:+4920417230741">02041 7230741</a></p></div>
         <p class="form-safe"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg> Unverbindlich und kostenlos</p>
       </form>
     </div>
@@ -162,8 +181,11 @@
         <h2>Für Sie und Ihre Familie</h2>
         <ul>
           <li><a href="leistungen">Leistungen</a></li>
+          <li><a href="betreuung-bei-demenz">Betreuung bei Demenz</a></li>
           <li><a href="kosten">Kosten und Pflegekasse</a></li>
           <li><a href="entlastungsbetrag">Entlastungsbetrag: Fristen und Rechner</a></li>
+          <li><a href="pflegegrad-beantragen">Pflegegrad beantragen</a></li>
+          <li><a href="hilfe-fuer-eltern">Wenn Eltern Hilfe brauchen</a></li>
           <li><a href="fragen">Fragen und Antworten</a></li>
           <li><a href="ueber-uns">Über uns</a></li>
           <li><a href="./#einsatzgebiet">Unser Einsatzgebiet</a></li>
@@ -176,7 +198,7 @@
           <li><a href="./#fachstellen">Kurz-Info für Fachstellen</a></li>
           <li><a href="leistungen">Was wir übernehmen</a></li>
           <li><a href="kosten">Abrechnung mit der Pflegekasse</a></li>
-          <li><a href="kontakt">Infoblatt anfragen</a></li>
+          <li><a href="infoblatt-alltagsfels.pdf">Infoblatt öffnen (PDF)</a></li>
         </ul>
       </div>
       <div>

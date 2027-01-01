@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no" />
   <title>Seniorenbetreuung und Haushaltshilfe in Bottrop – Alltagsfels</title>
   <meta name="description" content="Seniorenbetreuung, Alltagshilfe und Haushaltshilfe in Bottrop und Umgebung: feste Zeiten, Pflegefachkraft im Team, von der Stadt Bottrop anerkannt." />
   <link rel="canonical" href="https://alltagsfels.de/" />
@@ -15,7 +16,7 @@
   <meta property="og:image" content="https://alltagsfels.de/images/vorschau.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Alltagsfels: Jemand, auf den Verlass ist. Alltagsbetreuung in Bottrop und Umgebung." />
+  <meta property="og:image:alt" content="Logo von Alltagsfels: Auf einem Berg reicht ein Mensch dem anderen die Hand." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#2b3328" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -26,6 +27,15 @@
   <link rel="stylesheet" href="style.css" />
   <script src="kopf.js"></script>
   <script src="script.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Alltagsfels",
+    "alternateName": "Alltagsfels Bottrop",
+    "url": "https://alltagsfels.de/"
+  }
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -68,6 +78,12 @@
   <aside class="kopfleiste" aria-label="Hinweis">
     <a class="kopfleiste-link" href="entlastungsbetrag"><span class="lang">Neu ab <span class="zahl">2027</span>: Mit Pflegegrad bis zu <span class="zahl">393</span>&nbsp;Euro je Vierteljahr. <span class="unterstrichen">So nutzen Sie Ihr Geld.</span></span><span class="kurz">Mit Pflegegrad: bis zu <span class="zahl">393</span>&nbsp;Euro je Vierteljahr. <span class="unterstrichen">So nutzen Sie Ihr Geld.</span></span></a>
   </aside>
+  <aside class="kopf-zeile" aria-label="Telefon und Schriftgröße">
+    <div class="container">
+      <p>Rufen Sie uns an: <a href="tel:+4920417230741">02041 7230741</a> <span class="kopf-zeiten">(Montag bis Freitag, 8&nbsp;bis&nbsp;16&nbsp;Uhr)</span></p>
+      <div class="nur-js"><div class="schrift-schalter" role="group" aria-label="Schriftgröße"><span aria-hidden="true">Schrift größer:</span><button type="button" data-schrift="1" aria-pressed="true">A<span class="nur-vorlesen"> normal</span></button><button type="button" data-schrift="2" aria-pressed="false">A+<span class="nur-vorlesen"> größer</span></button><button type="button" data-schrift="3" aria-pressed="false">A++<span class="nur-vorlesen"> am größten</span></button></div></div>
+    </div>
+  </aside>
   <header class="kopf">
     <div class="container kopf-innen">
       <a class="kopf-logo" href="./"><img src="images/logo-kurz.svg" alt="Alltagsfels, zur Startseite" width="586" height="143" /></a>
@@ -86,9 +102,10 @@
           <li class="menue-jobs"><a href="mitarbeiten">Jobs</a></li>
         </ul>
         <div class="menue-extra">
+          <div class="nur-js menue-schrift"><div class="schrift-schalter" role="group" aria-label="Schriftgröße"><span aria-hidden="true">Schrift größer:</span><button type="button" data-schrift="1" aria-pressed="true">A<span class="nur-vorlesen"> normal</span></button><button type="button" data-schrift="2" aria-pressed="false">A+<span class="nur-vorlesen"> größer</span></button><button type="button" data-schrift="3" aria-pressed="false">A++<span class="nur-vorlesen"> am größten</span></button></div></div>
           <a class="btn" href="kontakt">Kostenloses Erstgespräch anfragen</a>
-          <p>Oder per E-Mail: <a href="mailto:info@alltagsfels.de">info@alltagsfels.de</a></p>
           <p>Oder anrufen: <a href="tel:+4920417230741">02041 7230741</a></p>
+          <p>Oder per E-Mail: <a href="mailto:info@alltagsfels.de">info@alltagsfels.de</a></p>
         </div>
       </nav>
       <a class="btn btn-klein btn-kopf" href="kontakt">Erstgespräch</a>
@@ -160,6 +177,7 @@
           </a>
         </li>
       </ul>
+      <p class="weiche-orte">Wir kommen zu Ihnen in Bottrop mit Kirchhellen, Gladbeck, Oberhausen, Gelsenkirchen, Herne und Essen-Nord. <a href="#einsatzgebiet">Karte ansehen</a></p>
     </div>
   </section>
 
@@ -316,7 +334,7 @@
         <p>Und während wir bei Ihren Angehörigen sind, haben Sie Zeit für sich.</p>
         <div class="knopf-reihe">
           <a class="btn" href="kontakt">Erstgespräch für Angehörige anfragen <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#i-pfeil"/></svg></a>
-          <a class="pfeil-link" href="fragen#angehoerige">Fragen von Angehörigen lesen <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#i-pfeil"/></svg></a>
+          <a class="pfeil-link" href="hilfe-fuer-eltern">Wenn Eltern Hilfe brauchen <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#i-pfeil"/></svg></a>
         </div>
       </div>
       <div class="angehoerige-satz">
@@ -382,6 +400,7 @@
         <li>
           <h3>Ohne Pflegegrad</h3>
           <p>Sie bezahlen privat per Rechnung. Auch Angehörige können die Betreuung bezahlen.</p>
+          <p><a href="pflegegrad-beantragen">So beantragen Sie einen Pflegegrad</a></p>
         </li>
       </ul>
       <div class="preis-zeile">
@@ -442,7 +461,8 @@
         </figure>
         <div class="einsatz-text">
           <p>Wir kommen zu Ihnen nach Hause: in Bottrop mit Kirchhellen und nach Gladbeck, Oberhausen, Gelsenkirchen, Herne und Essen-Nord.</p>
-          <p>Mehr zu unserer Arbeit in <a href="seniorenbetreuung-kirchhellen">Kirchhellen</a>, <a href="seniorenbetreuung-gladbeck">Gladbeck</a>, <a href="seniorenbetreuung-oberhausen">Oberhausen</a>, <a href="seniorenbetreuung-gelsenkirchen-buer">Gelsenkirchen-Buer</a> und im <a href="seniorenbetreuung-essen-nord">Essener Norden</a>.</p>
+          <p class="stadtteile">In Bottrop kommen wir in alle Stadtteile, zum Beispiel Stadtmitte, Eigen, Fuhlenbrock, Batenbrock, Boy, Welheim, Ebel, Lehmkuhle, Vonderort, Grafenwald, Feldhausen und Kirchhellen.</p>
+          <p>Mehr zu unserer Arbeit in <a href="seniorenbetreuung-kirchhellen">Kirchhellen</a>, <a href="seniorenbetreuung-gladbeck">Gladbeck</a>, <a href="seniorenbetreuung-oberhausen">Oberhausen</a>, <a href="seniorenbetreuung-gelsenkirchen-buer">Gelsenkirchen-Buer</a>, <a href="seniorenbetreuung-herne">Herne</a> und im <a href="seniorenbetreuung-essen-nord">Essener Norden</a>.</p>
           <p>Ihr Ort ist nicht dabei? Fragen Sie uns einfach.</p>
           <a class="btn" href="kontakt">Erstgespräch anfragen <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#i-pfeil"/></svg></a>
         </div>
@@ -472,7 +492,7 @@
         </details>
         <details>
           <summary>Können Sie auch Menschen mit Demenz begleiten?</summary>
-          <div class="antwort"><p>Ja. Wir begleiten auch Menschen mit Demenz oder starker Vergesslichkeit. Gerade dann helfen feste Zeiten und vertraute Abläufe. Was dabei wichtig ist, besprechen wir in Ruhe im Erstgespräch.</p></div>
+          <div class="antwort"><p>Ja. Wir begleiten auch Menschen mit Demenz oder starker Vergesslichkeit. Gerade dann helfen feste Zeiten und vertraute Abläufe. Was dabei wichtig ist, besprechen wir in Ruhe im Erstgespräch. <a href="betreuung-bei-demenz">Mehr zur Betreuung bei Demenz</a></p></div>
         </details>
         <details>
           <summary>Bin ich nach dem Erstgespräch zu etwas verpflichtet?</summary>
@@ -489,9 +509,10 @@
         <h2 id="fachstellen-titel">Für Pflegedienste, Praxen und Beratungsstellen</h2>
         <div class="fachstellen-text">
           <p>Wir ergänzen die Pflege im Alltag: Gesellschaft, Begleitung zu Terminen, gemeinsame Hilfe im Haushalt. Pflege und Medikamente übernehmen wir nicht. Unser Angebot zur Unterstützung im Alltag ist von der Stadt Bottrop anerkannt. Mit Pflegegrad rechnen wir über die Pflegekasse ab, zum Beispiel über den Entlastungsbetrag (bei Pflegegrad&nbsp;1 nur, wenn er schon <span class="zahl">2026</span> bestand), ohne Pflegegrad privat.</p>
-          <p>Schreiben Sie uns, wir schicken Ihnen gern unser Infoblatt.</p>
+          <p><strong>So kommt der Kontakt zustande:</strong> Auf Nachfrage geben Sie unser Blatt oder unsere Nummer weiter. Die Familie ruft uns an, oder wir rufen auf Wunsch zurück. Das Erstgespräch zu Hause ist kostenlos.</p>
+          <p>Ihr Ansprechpartner ist Julian Wehner, Geschäftsführer.</p>
           <ul class="link-liste">
-            <li><a class="pfeil-link" href="kontakt">Infoblatt anfragen <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#i-pfeil"/></svg></a></li>
+            <li><a class="pfeil-link" href="infoblatt-alltagsfels.pdf">Infoblatt öffnen (PDF, eine Seite) <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#i-pfeil"/></svg></a></li>
             <li>E-Mail: <a class="mail-link" href="mailto:info@alltagsfels.de">info@alltagsfels.de</a></li>
             <li>Telefon: <a class="tel-link" href="tel:+4920417230741">02041 7230741</a> (Montag bis Freitag, 8&nbsp;bis&nbsp;16&nbsp;Uhr)</li>
           </ul>
@@ -533,8 +554,11 @@
         <h2>Für Sie und Ihre Familie</h2>
         <ul>
           <li><a href="leistungen">Leistungen</a></li>
+          <li><a href="betreuung-bei-demenz">Betreuung bei Demenz</a></li>
           <li><a href="kosten">Kosten und Pflegekasse</a></li>
           <li><a href="entlastungsbetrag">Entlastungsbetrag: Fristen und Rechner</a></li>
+          <li><a href="pflegegrad-beantragen">Pflegegrad beantragen</a></li>
+          <li><a href="hilfe-fuer-eltern">Wenn Eltern Hilfe brauchen</a></li>
           <li><a href="fragen">Fragen und Antworten</a></li>
           <li><a href="ueber-uns">Über uns</a></li>
           <li><a href="./#einsatzgebiet">Unser Einsatzgebiet</a></li>
@@ -547,7 +571,7 @@
           <li><a href="./#fachstellen">Kurz-Info für Fachstellen</a></li>
           <li><a href="leistungen">Was wir übernehmen</a></li>
           <li><a href="kosten">Abrechnung mit der Pflegekasse</a></li>
-          <li><a href="kontakt">Infoblatt anfragen</a></li>
+          <li><a href="infoblatt-alltagsfels.pdf">Infoblatt öffnen (PDF)</a></li>
         </ul>
       </div>
       <div>

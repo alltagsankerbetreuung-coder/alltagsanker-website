@@ -169,6 +169,8 @@ def pruefe_seiten(start):
                 melde(s, f"{pflicht} wird nicht geladen")
         if bloecke(html, "header") != kopf_vorlage and s != "danke.html":
             melde(s, "Kopfbereich weicht von der Startseite ab")
+        if html.count('<aside class="kopf-zeile"') != 1 or "tel:+4920417230741" not in html.split('<header class="kopf">')[0]:
+            melde(s, "Zeile oben (Telefon und Schriftgröße) fehlt")
         if bloecke(html, "footer") != fuss_vorlage:
             melde(s, "Fußbereich weicht von der Startseite ab")
 
@@ -273,7 +275,7 @@ def pruefe_dateien(seiten, start):
         for k in regel["headers"]:
             if regel["source"] == "/(.*)":
                 kopf[k["key"]] = k["value"]
-            if k["key"] == "X-Robots-Tag":
+            if k["key"] == "X-Robots-Tag" and regel["source"] == "/(.*)":
                 sperre = True
     for pflicht in ("Content-Security-Policy", "X-Content-Type-Options", "Referrer-Policy", "X-Frame-Options", "Permissions-Policy"):
         if pflicht not in kopf:

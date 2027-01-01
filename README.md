@@ -27,22 +27,28 @@ Der Ablauf ist in der Anleitung für den Inhaber beschrieben. Technisch:
 
 Später:
 
-- Nach dem 30.06.2027: Sätze zum Geld aus 2026 aus `kosten.html` und `entlastungsbetrag.html` nehmen (auf der zweiten Seite sind sie ab dann schon unsichtbar) und die Frage „Haben Sie … 2026 schon genutzt?“ samt Rechenweg aus dem Rechner entfernen.
+- Nach dem 30.06.2027: Sätze zum Geld aus 2026 aus `kosten.html` und `entlastungsbetrag.html` nehmen (auf der zweiten Seite sind sie ab dann schon unsichtbar), ebenso in `fragen.html` die Frage „Ich habe den Entlastungsbetrag aus 2026 nicht ganz genutzt …“ (sichtbar und im Datenblock) und die Frage „Haben Sie … 2026 schon genutzt?“ samt Rechenweg aus dem Rechner entfernen.
 - Zum Jahreswechsel 2027/2028: Beträge und Fristen in `entlastungsbetrag.html` und `entlastungsbetrag.js` für 2028 prüfen, Titel und „Stand“ anpassen, dazu die Leiste „Neu ab 2027“ oben auf der Startseite. Pflegegrad 1 endet am 30.06.2028.
-- Wirtschafts-Identifikationsnummer ins Impressum, falls vergeben. Nach der Anerkennung von einer Fachperson klären lassen, ob die Behörde ins Impressum muss. Impressum und Datenschutz von einer Fachperson prüfen lassen.
+- Einmal im Jahr und nach jedem Hinweis: Anschriften und Telefonnummern der Beratungsstellen in `pflegegrad-beantragen.html`, `betreuung-bei-demenz.html` und `hilfe-fuer-eltern.html` prüfen, „Stand“ anpassen. Nach dem 30.04.2027 können die zwei Sätze zur längeren Wartezeit ganz weg (sie sind ab dann schon unsichtbar).
+- Wirtschafts-Identifikationsnummer ins Impressum, falls vergeben. Eine Aufsichtsbehörde muss nicht ins Impressum (geprüft 22.12.2026): Betreuung im Alltag braucht keine Zulassung, die Anerkennung ist nur für die Abrechnung mit der Pflegekasse nötig.
 - Stellenangebot: Wenn alle Stellen besetzt sind, „Jobs“ aus Menü und Fußbereich und die Zeile „Wir suchen Verstärkung“ auf „Über uns“ nehmen.
 
 ## Struktur
 
 - `index.html`: Startseite (mit Einsatzgebiet und Google-Datenblock)
 - `leistungen.html`, `ueber-uns.html`, `kosten.html` (Rechtsstand regelmäßig prüfen), `fragen.html` (mit Google-Datenblock der Fragen)
-- `entlastungsbetrag.html` mit `entlastungsbetrag.js`: Fristen und Rechner zum Entlastungsbetrag. Der Rechner rechnet nur im Browser, nichts wird gesendet oder gespeichert. Alles mit `data-bis="JJJJ-MM-TT"` verschwindet nach diesem Tag von selbst
+- `entlastungsbetrag.html` mit `entlastungsbetrag.js`: Fristen und Rechner zum Entlastungsbetrag. Der Rechner rechnet nur im Browser, nichts wird gesendet oder gespeichert
+- `pflegegrad-beantragen.html`: Schritte, Mustertext (als E-Mail öffnen, kopieren, als Brief drucken), Pflege-Tagebuch zum Ausdrucken und Beratungsstellen in unseren Städten
+- `hilfe-fuer-eltern.html`: für Töchter und Söhne (Anzeichen, Gespräch, erste Schritte, was man eine Alltagshilfe fragen kann). Die Antworten dort (Kündigung, Führungszeugnis, Notfall, Schlüssel, Übersicht) müssen zum Betreuungsvertrag passen, ebenso die gleichen Fragen in `fragen.html`
+- `betreuung-bei-demenz.html`: Betreuung bei Demenz, Tipps für den Anfang, Beratungsstellen
+- Auf jeder Seite: Was `data-bis="JJJJ-MM-TT"` trägt, verschwindet nach diesem Tag von selbst (`script.js`)
 - `kontakt.html`: Kontaktformular; `mitarbeiten.html`: Stellenangebot mit Bewerbungsformular (als „Jobs“ verlinkt)
 - `danke.html`: nach dem Absenden (`danke.html?bewerbung` zeigt die Schritte für Bewerber)
 - `impressum.html`, `datenschutz.html`, `404.html`
 - `style.css`: Gestaltung (Farben, Schriften, Abstände, Druckansicht)
+- Oben auf jeder Seite ab Tablet: `kopf-zeile` mit Telefon, Telefonzeiten und „Schrift größer“; am Handy steht beides im Menü. Auf allen Seiten gleich (prüft `pruefen.py`)
 - `kopf.js`: im Kopf jeder Seite, setzt die gespeicherte Schriftgröße vor dem Anzeigen (keine Sprünge)
-- `script.js`: Menü, „Schrift größer“, Drucken, Formulare (Prüfung „Telefon oder E-Mail“, Senden, Fehlerkasten), Jahreszahl
+- `script.js`: Menü, „Schrift größer“, Drucken (`data-drucken="id"` druckt nur diesen Abschnitt, mit der Klasse `druck-blatt` ohne Fuß, mit `druck-brief` auch ohne Kopf), „Text kopieren“ (`data-kopieren="id"`), Angaben mit Ablauftag, Formulare (Prüfung „Telefon oder E-Mail“, Senden, Fehlerkasten), Jahreszahl
 - `fonts/`: Atkinson Hyperlegible Next (Text und Überschriften) und die Ziffern 0–9 aus Inter (Null ohne Strich), lokal
 - `images/`: Logo (`logo-kurz.svg` im Kopf, `logo-kurz-hell.svg` im Fuß, `fels-sonne.svg` Bildzeichen, `logo.svg` für Druckvorlagen), Zeichnungen (Quelltext in `zeichnungen/`), `icons.svg`, `vorschau.png` (1200 × 630 für WhatsApp und E-Mail), App-Symbole
 - `sitemap.xml`, `robots.txt`, `site.webmanifest`, `favicon.ico`, `apple-touch-icon.png`
@@ -58,7 +64,7 @@ Später:
 
 ## Formulare
 
-Beide Formulare schicken per `fetch` an die eigene Web-App (Google Apps Script im Firmenkonto). Die Web-App prüft die Angaben und schickt sie als E-Mail ins eigene Postfach. Kein Fremddienst, nichts wird gespeichert. Bis die Adresse eingetragen ist, zeigt das Formular beim Absenden einen Hinweis mit der E-Mail-Adresse, und es verlässt nichts die Seite. Ohne JavaScript wird das Formular normal abgeschickt; dann zeigt Google eine einfache Bestätigungsseite.
+Beide Formulare schicken per `fetch` an die eigene Web-App (Google Apps Script im Firmenkonto). Die Web-App prüft die Angaben und schickt sie als E-Mail ins eigene Postfach. Kein Fremddienst, nichts wird gespeichert. Bis die Adresse eingetragen ist, zeigt das Formular beim Absenden einen Hinweis mit der E-Mail-Adresse, und es verlässt nichts die Seite. Dauert das Senden länger als 10 Sekunden, erscheint ein Hinweis mit der Telefonnummer; nach 60 Sekunden bricht es mit einer Meldung ab. Ohne JavaScript wird das Formular normal abgeschickt; dann zeigt Google eine einfache Bestätigungsseite.
 
 ## Lokal ansehen
 

@@ -69,6 +69,7 @@
   --text-soft: #4a433c;
   --line: #e6dccd;          /* Haarlinien, nur Schmuck */
   --field: #857560;         /* Feldrahmen und Grenzen von Bedienelementen */
+  --fehler: #9c2a1a;        /* Fehlermeldungen im Formular (6,9 : 1 auf Creme) */
   --neutral: #6f665c;       /* Kreuze „machen wir nicht“ */
   --visited: #5c4a6b;
   --band-text: #e9d8c1;     /* Nebentext auf Dunkelgrün (9,4 : 1) */
@@ -182,7 +183,7 @@ a:visited { color: var(--visited); text-decoration-style: dotted; }
 .tel-link { padding-block: 0.75em; white-space: nowrap; }
 
 /* Fokus: Navy mit Creme-Halo, nie in Sonnenfarbe */
-:focus { outline: none; }
+:focus:not(:focus-visible) { outline: none; }
 :focus-visible {
   outline: 3px solid var(--navy);
   outline-offset: 3px;
@@ -208,7 +209,7 @@ a:visited { color: var(--visited); text-decoration-style: dotted; }
   transform: translateY(-200%);
 }
 .skip-link:focus { transform: none; }
-.skip-link:is(:link, :visited) { color: var(--creme); }
+.skip-link:link, .skip-link:visited { color: var(--creme); }
 
 .nur-vorlesen {
   position: absolute !important;
@@ -256,6 +257,28 @@ a:visited { color: var(--visited); text-decoration-style: dotted; }
 
 .kapitel { padding-block: var(--kapitel); }
 .folge { padding-block: var(--folge); }
+
+/* Sehr alte Handys (zum Beispiel iPhone 5s und 6): Sie kennen padding-inline, clamp() und Abstände in Flex-Zeilen nicht.
+   Feste Werte, damit Rand, Überschriften und Abstände stimmen. Alle neueren Browser überspringen diesen Block. */
+@supports not (padding-inline: 1rem) {
+  :root {
+    --fs-display: 2.5rem; --fs-h1: 2.25rem; --fs-h2: 1.875rem; --fs-h3: 1.5rem; --fs-lead: 1.3125rem;
+    --gutter: 1rem; --spalte-gap: 1.5rem; --kapitel: 4rem; --folge: 3.5rem;
+  }
+  .container { margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
+  .kapitel, .folge, .weiche, .abschluss-band, main > section:not([class]) { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .hero, .seiten-kopf { padding-top: 2rem; }
+  .hero-bild, .seiten-kopf-bild { margin-left: auto; margin-right: auto; }
+  .kontakt-angaben > li, .ergebnis-liste li, .heisst-liste li { padding-top: 1rem; padding-bottom: 1rem; }
+  .btn > *, .pfeil-link > *, .knopf-text > * { margin-left: 0.3em; margin-right: 0.3em; }
+  .fakten li::before { margin-right: 0.7rem; }
+  .faq-sprung a, .link-liste li > * { margin-right: 1.25rem; }
+  .menue-liste a, .knopf-reihe > * { margin-right: 1rem; }
+  .schrift-schalter button, .btn-kopf { margin-left: 0.4rem; }
+  .wahl label input { margin-right: 0.6rem; }
+  .kopf-block { margin-bottom: 2.5rem; }
+  .contact-form { padding: 1.25rem; }
+}
 
 .flaeche-creme { background: var(--creme); }
 .flaeche-sand { background: var(--sand); }
@@ -347,7 +370,7 @@ main > section { overflow-x: clip; }
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
-.btn:is(:link, :visited) { color: var(--weiss); text-decoration: none; }
+.btn:link, .btn:visited { color: var(--weiss); text-decoration: none; }
 .btn:hover { background: var(--rost-dark); border-color: var(--rost-dark); }
 
 .btn .icon {
@@ -364,7 +387,7 @@ main > section { overflow-x: clip; }
   border-color: var(--navy);
   color: var(--navy);
 }
-.btn-zweit:is(:link, :visited) { color: var(--navy); }
+.btn-zweit:link, .btn-zweit:visited { color: var(--navy); }
 .btn-zweit:hover { background: var(--navy); border-color: var(--navy); color: var(--creme); }
 
 .btn-klein {
@@ -391,9 +414,9 @@ main > section { overflow-x: clip; }
   line-height: 1.2;
   color: var(--rost);
 }
-.pfeil-link:is(:link, :visited) { color: var(--rost); }
+.pfeil-link:link, .pfeil-link:visited { color: var(--rost); }
 .pfeil-link .icon { width: 1.15em; height: 1.15em; flex: none; transition: transform 0.15s ease; }
-.flaeche-navy .pfeil-link:is(:link, :visited) { color: var(--creme); }
+.flaeche-navy .pfeil-link:link, .flaeche-navy .pfeil-link:visited { color: var(--creme); }
 
 /* Knopf ohne Rahmen, z. B. „Seite ausdrucken“ */
 .knopf-text {
@@ -441,7 +464,7 @@ main > section { overflow-x: clip; }
   text-align: center;
 }
 .kopfleiste-link { text-decoration: none; }
-.kopfleiste-link:is(:link, :visited) { color: var(--creme); }
+.kopfleiste-link:link, .kopfleiste-link:visited { color: var(--creme); }
 .kopfleiste-link .unterstrichen {
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -560,7 +583,7 @@ main > section { overflow-x: clip; }
   text-decoration: none;
   white-space: nowrap;
 }
-.menue-liste a:is(:link, :visited) { color: var(--navy); }
+.menue-liste a:link, .menue-liste a:visited { color: var(--navy); }
 .menue-liste a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
 .menue-liste a[aria-current="page"] {
   text-decoration: underline;
@@ -644,6 +667,35 @@ main > section { overflow-x: clip; }
 }
 @media (max-width: 36.99em) {
   .js.schrift-3 .btn-kopf { display: none; }
+}
+
+
+/* Zeile ganz oben ab Tablet: Telefon, Telefonzeiten und Schriftgröße. Scrollt weg, der Kopf bleibt stehen.
+   Auf dem Handy steht beides im Menü (Platz sparen). */
+.kopf-zeile { display: none; background: var(--sand); color: var(--text); font-size: var(--fs-klein); line-height: 1.35; }
+.kopf-zeile .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; }
+.kopf-zeile p { max-width: none; margin: 0; padding-block: 0.35rem; }
+.kopf-zeile a { display: inline-flex; align-items: center; min-height: 2.25rem; font-weight: 700; white-space: nowrap; }
+.kopf-zeile a:link, .kopf-zeile a:visited { color: var(--rost); text-decoration-style: solid; }
+.kopf-zeile .schrift-schalter, .menue-schrift .schrift-schalter { color: var(--text); }
+.kopf-zeile .schrift-schalter button, .menue-schrift .schrift-schalter button { border-color: var(--navy); color: var(--navy); }
+.kopf-zeile .schrift-schalter button { min-width: 2.75rem; min-height: 2.25rem; margin-block: 0.25rem; }
+.kopf-zeile .schrift-schalter button[aria-pressed="true"], .menue-schrift .schrift-schalter button[aria-pressed="true"] { background: var(--navy); color: var(--creme); }
+.menue-schrift { margin-bottom: 1rem; font-size: var(--fs-klein); }
+.menue-schrift .schrift-schalter { flex-wrap: wrap; }
+@media (min-width: 48em) { .kopf-zeile { display: block; } }
+@media (max-width: 63.99em) { .kopf-zeiten { display: none; } }
+
+/* Kontaktseite: Anrufen steht am Handy im ersten Bildschirm */
+.kontakt-schnell { margin-top: 1.5rem; }
+.kontakt-schnell .btn { max-width: 100%; flex-wrap: wrap; gap: 0.2em 0.6em; padding-inline: 1.25rem; }
+.kontakt-schnell .nummer { white-space: nowrap; }
+.kontakt-schnell p { margin: 0.6rem 0 0; color: var(--text-soft); font-size: var(--fs-klein); }
+.abschluss-anruf { margin-top: 1rem; }
+
+/* Kontrast-Einstellung von Windows: gewählte Schriftgröße bleibt erkennbar */
+@media (forced-colors: active) {
+  .schrift-schalter button[aria-pressed="true"] { outline: 3px solid Highlight; outline-offset: 1px; }
 }
 
 
@@ -837,6 +889,7 @@ main > section { overflow-x: clip; }
   list-style: none;
 }
 .weiche-liste li { margin: 0; }
+.weiche-orte { max-width: 46rem; margin: 1.5rem 0 0; }
 .weiche-karte {
   position: relative;
   display: grid;
@@ -853,7 +906,7 @@ main > section { overflow-x: clip; }
   text-decoration: none;
   transition: border-color 0.15s ease;
 }
-.weiche-karte:is(:link, :visited) { color: var(--text); text-decoration: none; }
+.weiche-karte:link, .weiche-karte:visited { color: var(--text); text-decoration: none; }
 .weiche-karte::after {
   content: "";
   position: absolute;
@@ -887,6 +940,15 @@ main > section { overflow-x: clip; }
   transition: transform 0.15s ease;
 }
 .weiche-karte:hover .weiche-pfeil { transform: rotate(90deg) translateX(3px); }
+/* Wenig Platz für die Schrift (kleines Handy oder große Schrift): Symbol und Pfeil oben, der Text darunter
+   über die ganze Breite. Sonst stößt „Angehörigen“ an den Pfeil. rem richtet sich hier nach der gewählten Schrift. */
+.weiche-liste { container-type: inline-size; }
+@container (max-width: 18.5rem) {
+  .weiche-karte { grid-template-columns: minmax(0, 1fr) auto; }
+  .weiche-karte .icon-gross { grid-row: 1; margin: 0 0 0.35rem; }
+  .weiche-karte .weiche-pfeil { grid-column: 2; grid-row: 1; }
+  .weiche-karte .weiche-titel, .weiche-karte .weiche-text { grid-column: 1 / -1; }
+}
 /* Ab 1024 px drei Karten nebeneinander: Icon oben, Pfeil unten rechts */
 @media (min-width: 64em) {
   .weiche-liste { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spalte-gap); }
@@ -975,6 +1037,10 @@ main > section { overflow-x: clip; }
   .leistungen-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 64em) {
+  html:not(.schrift-2):not(.schrift-3) .leistungen-liste { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* Mit größerer Schrift passen vier Spalten erst auf breitere Bildschirme */
+@media (min-width: 80em) {
   .leistungen-liste { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .leistungen-liste li { margin: 0; }
@@ -1082,7 +1148,7 @@ main > section { overflow-x: clip; }
 /* Navy-Band: Wer hinter Alltagsfels steht */
 .band { color: var(--creme); }
 .band h2, .band h3 { color: var(--creme); }
-.band a:is(:link, :visited) { color: var(--creme); }
+.band a:link, .band a:visited { color: var(--creme); }
 .band-raster { row-gap: 3.5rem; align-items: start; }
 @media (min-width: 64em) {
   .band-kopf { grid-column: 1 / span 5; }
@@ -1383,8 +1449,8 @@ textarea { min-height: 10rem; resize: vertical; }
 input:hover, select:hover, textarea:hover { border-color: var(--navy); }
 input:focus-visible, select:focus-visible, textarea:focus-visible { border-color: var(--navy); }
 ::placeholder { color: var(--text-soft); opacity: 1; }
-input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--rost); }
-.feld-fehler { margin: 0; color: var(--rost); font-weight: 600; }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--fehler); border-width: 3px; }
+.feld-fehler { margin: 0; padding-left: 0.9rem; border-left: 5px solid var(--fehler); color: var(--fehler); font-weight: 700; }
 
 input[type="radio"], input[type="checkbox"] {
   width: 1.5rem;
@@ -1420,7 +1486,7 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 600; }
 .senden-fehler {
   margin: 0 0 1.5rem;
   padding: 1rem 1.25rem;
-  border: 2px solid var(--rost);
+  border: 3px solid var(--fehler);
   border-radius: 10px;
   background: var(--creme);
 }
@@ -1429,9 +1495,13 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 600; }
 .senden-fehler a { overflow-wrap: anywhere; }
 .senden-fehler:focus { outline: 3px solid var(--navy); outline-offset: 3px; }
 .senden-fehler[hidden] { display: none; }
+/* Senden dauert länger als sonst (schlechtes Netz): Hinweis unter dem Knopf */
+.senden-dauert p { margin: 1rem 0 0; padding-left: 0.9rem; border-left: 5px solid var(--sonne); font-weight: 600; }
+.senden-dauert p[hidden] { display: none; }
 
-/* Rückruf: Sprungziel hervorheben */
-:target.field, :target.feld { outline: 3px solid var(--sonne); outline-offset: 8px; border-radius: 6px; }
+/* Rückruf: „Lieber zurückrufen lassen“ springt zum Anfang des Formulars, das Telefonfeld ist hervorgehoben */
+.sprungziel { position: absolute; margin-top: -2.5rem; }
+.sprungziel:target ~ .erreichbar .feld-telefon { outline: 3px solid var(--sonne); outline-offset: 8px; border-radius: 6px; }
 
 
 /* ---------- 11. Fuß ---------- */
@@ -1476,7 +1546,7 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 600; }
 }
 .fuss ul { margin: 0; padding: 0; list-style: none; }
 .fuss li { margin: 0; }
-.fuss a:is(:link, :visited) { color: var(--creme); }
+.fuss a:link, .fuss a:visited { color: var(--creme); }
 .fuss-raster li a { display: inline-flex; align-items: center; min-height: 3rem; }
 .fuss-logo { display: inline-flex; align-items: center; min-height: 3rem; margin-bottom: 1rem; border-radius: 6px; }
 .fuss-logo img { width: 13.5rem; height: auto; }
@@ -1531,6 +1601,14 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 600; }
   font-weight: 600;
   line-height: 1;
   cursor: pointer;
+}
+.schrift-schalter button { flex: none; }
+/* Wenig Platz: „Schrift größer:“ in eine eigene Zeile, die drei Knöpfe bleiben nebeneinander */
+.menue-schrift { container-type: inline-size; }
+@media (max-width: 36em) { .fuss-werkzeuge > li:nth-child(2) { flex: 1 0 100%; container-type: inline-size; } }
+@container (max-width: 18rem) {
+  .schrift-schalter { flex-wrap: wrap; }
+  .schrift-schalter > span[id], .schrift-schalter > span[aria-hidden] { flex-basis: 100%; margin: 0; }
 }
 .schrift-schalter button:nth-of-type(1) { font-size: 1rem; }
 .schrift-schalter button:nth-of-type(2) { font-size: 1.125rem; }
@@ -1682,10 +1760,11 @@ ul.crosses li::after {
 }
 .nummern h3 { margin: 0 0 0.25rem; font-size: 1.375rem; }
 .nummern p { margin: 0; }
+.nummern p + p { margin-top: 0.5rem; }
 
-/* Entlastungsbetrag: Das lange erste Wort der Überschrift passt auch auf ein schmales Handy */
+/* Lange Wörter in der Überschrift („Seniorenbetreuung“, „Entlastungsbetrag“) passen auch auf ein schmales Handy, in jeder Schriftgröße */
 @media screen and (max-width: 29.99em) {
-  .seiten-kopf h1.h1-lang { font-size: min(var(--fs-h1), 10vw); }
+  .seiten-kopf h1 { font-size: min(var(--fs-h1), 10vw); }
 }
 
 /* Entlastungsbetrag: Rechner. Ohne JavaScript steht alles im Text, der Rechner fehlt dann ganz. */
@@ -1757,9 +1836,55 @@ html:not(.js) .rechner-abschnitt { display: none; }
   .frist-rest { grid-column: 1 / span 2; }
   .frist-rest + .frist { grid-column: 1; }
 }
-@media (min-width: 64em) {
+@media screen and (min-width: 64em) {
+  html:not(.schrift-2):not(.schrift-3) .fristen { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 80em) {
   .fristen { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* Pflegegrad beantragen: Mustertext wie ein Brief, mit Linien zum Ausfüllen */
+.muster {
+  max-width: 44rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 2px solid var(--navy);
+  border-radius: var(--radius);
+  background: var(--weiss);
+}
+.zeile { display: flex; align-items: baseline; gap: 0.4em; }
+.luecke { flex: 1; height: 1.4em; border-bottom: 1px solid var(--field); }
+.muster-wege { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; margin: 1.25rem 0 0; max-width: none; }
+.muster-wege a.knopf-text:link, .muster-wege a.knopf-text:visited { color: var(--navy); text-decoration-style: solid; }
+.kopiert { margin: 0; font-weight: 600; color: var(--navy); }
+.kopiert:not(:empty) { margin-top: 0.75rem; }
+
+/* Pflege-Tagebuch: am Handy stehen die drei Angaben untereinander, sonst als Tabelle */
+.nur-tagebuch { display: none; }
+.tagebuch { width: 100%; max-width: 52rem; border-collapse: collapse; background: var(--weiss); }
+.tagebuch th, .tagebuch td { padding: 0.6rem 0.75rem; border: 1px solid var(--field); text-align: left; vertical-align: top; }
+.tagebuch th { background: var(--sand); font-weight: 600; color: var(--navy); }
+.tagebuch :is(th, td):first-child { width: 28%; }
+.tagebuch :is(th, td):last-child { width: 28%; }
+@media screen and (max-width: 39.99em) {
+  .tagebuch, .tagebuch tbody:not(.nur-tagebuch), .tagebuch tr, .tagebuch td { display: block; }
+  .tagebuch thead { display: none; }
+  .tagebuch tr { padding: 0.75rem 1rem; border: 1px solid var(--field); border-bottom: 0; }
+  .tagebuch tbody:not(.nur-tagebuch) tr:last-child { border-bottom: 1px solid var(--field); }
+  .tagebuch td, .tagebuch :is(th, td):first-child, .tagebuch :is(th, td):last-child { width: auto; padding: 0; border: 0; }
+  .tagebuch td:first-child { font-weight: 600; color: var(--navy); }
+  .tagebuch td:last-child { color: var(--text-soft); }
+}
+
+/* Seite für Angehörige: Sätze für das Gespräch */
+.saetze { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.saetze li { margin: 0; padding: 0.8rem 1.1rem; border-left: 4px solid var(--sonne-tinte); border-radius: 0 var(--radius) var(--radius) 0; background: var(--sand); }
+.faq-mehr { margin: 0 0 1rem; }
+/* Wichtiger Hinweis unter einer Liste, in normaler Schriftgröße */
+.merksatz { max-width: 42rem; margin-top: 1.75rem; }
+
+/* Beratungsstellen: eine Karte je Stadt */
+.stellen .tel-link { font-weight: 600; }
+.stellen-fuss { margin-top: 2rem; }
 
 /* Zeile mit Einsatzgebiet und Link */
 .region-zeile {
@@ -1976,18 +2101,18 @@ main > section:not([class]) { padding-block: var(--folge); }
 /* ---------- 14. Druck ---------- */
 
 @media print {
-  @page { margin: 18mm 16mm; }
+  @page { margin: 15mm 16mm; }
   html, html.schrift-2, html.schrift-3 { font-size: 12pt; }
-  body { background: #fff; color: #000; font-size: 12pt; line-height: 1.45; }
+  body { background: #fff; color: #000; font-size: 12pt; line-height: 1.4; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 
   .kopfleiste, .hauptmenue, .menue-knopf, .btn-kopf, .skip-link,
-  .btn, .knopf-reihe, .pfeil-link, .knopf-text, form, .abschluss, .abschluss-band,
+  .btn, .knopf-reihe, .pfeil-link, .knopf-text, .kopf-zeile, form, .abschluss, .abschluss-band,
   .schichtkante, .fuss-kante, .hoehenlinien, .weiche, .fuss-werkzeuge,
   .hero-bild, .seiten-kopf-bild, .besuch-bild, .leistung-bild, .abschluss-fels, .karte, .js .nur-js, .js .knopf-text.nur-js,
   .person-eintrag::before, .faq-sprung, .fuss-raster > div:not(.fuss-marke) { display: none !important; }
 
-  .kopf { position: static; border: 0; }
+  .kopf { position: static; border: 0; background: none !important; }
   .kopf-innen { min-height: 0; padding: 0 0 6mm; }
   .kopf-logo { flex: none; }
   .kopf-logo img { width: auto !important; height: 14mm !important; }
@@ -2006,7 +2131,7 @@ main > section:not([class]) { padding-block: var(--folge); }
   .schritt-ziffer { font-size: 24pt; }
 
   section, .kapitel, .folge, .flaeche-navy, .band, .flaeche-sand, .flaeche-weiss, .flaeche-salbei, .fuss, .seiten-kopf {
-    padding-block: 5mm !important;
+    padding-block: 4mm 1mm !important;
     background: #fff !important;
     color: #000 !important;
     border: 0 !important;
@@ -2023,9 +2148,32 @@ main > section:not([class]) { padding-block: var(--folge); }
     border-color: #999 !important;
   }
   h2, h3, .marke, .kopf-block { break-after: avoid; }
+  .kopf-block { margin-bottom: 5mm; }
+  .spalten h2, .spalten h3 { font-size: 14pt; }
 
   /* Kreuze als Linie, weil Browser farbige Flächen meist nicht drucken */
   ul.crosses li::before, ul.crosses li::after { height: 0; border: 0; border-top: 2px solid #000; background: none; }
+
+  /* Knappe Abstände sparen Blätter. Kurze Blöcke bleiben mit ihrer Überschrift zusammen. */
+  h1, h2, h3, .abgrenzung, .ruhig { break-inside: avoid; }
+  .seiten-kopf .seiten-kopf-text { padding-bottom: 0 !important; }
+  .spalten { row-gap: 5mm; }
+  .besuch-liste li, .nummern li { padding-block: 1.5mm; }
+  .kontakt-angaben > li { padding-block: 1.5mm; }
+  .kontakt-angaben > li:has([href="#rueckruf"]) { display: none; }
+
+  /* Kontakt: Aus dem Anruf-Knopf wird auf dem Papier die große Telefonnummer */
+  .kontakt-schnell .btn {
+    display: inline-block !important;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none !important;
+    color: #000 !important;
+    font-size: 16pt;
+    box-shadow: none;
+  }
+  .kontakt-schnell .btn .icon { display: none; }
 
   /* Antworten der Fragen beim Drucken zeigen */
   details::details-content { content-visibility: visible; display: block; }
@@ -2033,29 +2181,90 @@ main > section:not([class]) { padding-block: var(--folge); }
   .fragen-liste summary::before, .fragen-liste summary::after,
   .faq-group summary::before, .faq-group summary::after { display: none; }
 
-  .fuss { margin-top: 0; border-top: 1px solid #000 !important; }
-  .fuss-raster { display: block; padding-block: 4mm 0 !important; }
-  /* Kontakt platzsparend: links Logo und Orte, rechts die Anschrift */
-  .fuss-marke { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10mm; align-content: start; }
-  .fuss-marke > .fuss-adresse { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
-  .fuss-adresse a, .fuss-logo { min-height: 0; }
-  .fuss-leiste { break-before: avoid; padding-block: 2mm 0; }
-  .fuss-leiste::before { background: #000; }
-  .fuss-logo img { content: url("images/logo-kurz.svg"); width: 45mm; }
+  /* Fuß als schmale Zeile: links die Anschrift, daneben Telefon und E-Mail. So bleibt kein letztes Blatt nur für die Adresse. */
+  .fuss { margin-top: 0; padding-block: 2mm !important; border-top: 1px solid #000 !important; break-inside: avoid; }
+  .fuss-raster { display: block; padding-block: 0 !important; }
+  .fuss-marke > p, .fuss-leiste { display: none; }
+  .fuss-marke > .fuss-adresse { position: relative; margin-top: 0; font-size: 10pt; line-height: 1.35; }
+  .fuss-adresse a { position: absolute; top: 0; left: 42mm; min-height: 0; }
+  .fuss-adresse a[href^="tel:"] { font-size: 12pt; font-weight: 700; }
+  .fuss-adresse a[href^="mailto:"] { top: 5.5mm; }
+  .fuss-adresse a + br { display: none; }
   .karte-orte li { color: #000; }
 
   /* Entlastungsbetrag: Den Rechner nur drucken, wenn ein Ergebnis dasteht */
   .rechner-abschnitt:not(.hat-ergebnis), .rechner-abschnitt .kopf-block > p { display: none !important; }
+  .rechner-abschnitt { break-inside: avoid; }
   .rechner-raster { display: block; }
   .rechner-ergebnis { position: static; margin-top: 0; }
   .rechner-ergebnis, .frist { break-inside: avoid; border: 1px solid #999 !important; background: #fff !important; }
   .frist-betrag, .ergebnis-satz { color: #000; font-size: 14pt; }
-  .fristen { grid-template-columns: repeat(2, minmax(0, 1fr)); break-inside: avoid; }
   /* Überschrift und Inhalt auf derselben Seite halten */
   [aria-labelledby="wofuer-titel"] { break-inside: avoid; }
 
+  /* Pflegegrad beantragen: Den Mustertext als Brief drucken, ohne unseren Kopf und Fuß. Das Tagebuch bekommt leere Zeilen und füllt ein Blatt. */
+  .muster { max-width: none; padding: 0; border: 0; break-inside: avoid; }
+  html:not(.druck-teil) .druck-brief { break-inside: auto; }
+  .muster-wege, .kopiert { display: none !important; }
+  .druck-brief .note { margin-top: 3mm; break-inside: avoid; }
+  .druck-blatt { break-inside: avoid; }
+  .luecke { height: 6mm; border-color: #000; }
+  html:not(.druck-teil) .muster p { margin-bottom: 2mm; }
+  html.druck-teil .luecke { height: 9mm; }
+  .tagebuch { max-width: none; }
+  .tagebuch th { background: #fff; color: #000; }
+  .tagebuch th, .tagebuch td { border-color: #000; }
+  .tagebuch tr { break-inside: avoid; }
+  .stellen > li { break-inside: avoid; }
+  html.druck-teil .nur-tagebuch td { height: 9mm; }
+  html.druck-teil .tagebuch tr.nur-bild { display: none; }
+  html.druck-teil p.nur-tagebuch { display: block; }
+  .tagebuch + p.nur-tagebuch { margin-top: 3mm; }
+  html.druck-teil tbody.nur-tagebuch { display: table-row-group; }
+  html.druck-teil:has(.druck-brief.druck-ziel) .kopf, html.druck-teil:has(.druck-blatt.druck-ziel) .fuss,
+  .druck-brief.druck-ziel :is(.kopf-block, .note, .kopiert) { display: none !important; }
+
+  /* Safari (iPhone, iPad, Mac) schneidet in Rastern die Zeile am Blattende durch und rechnet beim Drucken mit der Breite des Fensters.
+     Auf dem Papier steht deshalb alles untereinander, nur kurze Einträge nebeneinander. */
+  .raster, .bento, .bento > li, .kachel, .leistungen-liste, .leistungen-liste > li, .leistung, .spalten, .abgrenzung-raster, .abgrenzung-schluss, .personen, .zwei-wege,
+  .schritte, .bereitlegen, .bereitlegen-liste, .fachstellen, .contact-grid, .ruhig, .saetze, .fakten, .region-zeile, .job-fakten, .preis-zeile, .fristen { display: block !important; }
+  :is(.raster, .bento, .kachel, .leistungen-liste, .spalten, .abgrenzung-raster, .personen, .zwei-wege, .fachstellen, .contact-grid, .ruhig, .bereitlegen) > * + * { margin-top: 4mm !important; }
+  .stellen > li, .frist, .abgrenzung-raster > * { width: 31%; margin: 0 1.5% 4mm 0 !important; vertical-align: top; }
+  .abgrenzung-raster > * { width: 48%; }
+  .stellen > li, .abgrenzung-raster > * { display: inline-block; }
+  .frist { display: inline-grid; }
+  .schritte li { display: grid; grid-template-columns: 14mm minmax(0, 1fr); column-gap: 0; padding-block: 3mm; }
+  .schritte .schritt-ziffer { grid-row: 1 / span 2; margin: 0; font-size: 24pt; }
+  .liste-zeichen li, .bereitlegen-liste li, .fakten li, .job-fakten li, .link-liste li, .saetze li, .heisst { break-inside: avoid; }
+  /* Punkte als Rand, weil Browser farbige Flächen meist nicht drucken */
+  .fakten li::before, .bereitlegen-liste li::before { width: 0; height: 0; border: 3px solid #000; background: none; }
+  /* Bilder lädt Safari erst beim Blättern. Ein fehlendes Bild ließe eine große Lücke. */
+  main img, .fuss-logo { display: none !important; }
+  /* Keine Überschrift allein am Blattende: Der unsichtbare Kasten hält Platz für die Zeilen darunter, weil Safari „break-after: avoid“ nicht kennt */
+  h2::after, h3::after, .marke::after { content: ""; display: block; height: 36mm; margin-bottom: -36mm; }
+  h3::after { height: 22mm; margin-bottom: -22mm; }
+  .marke { display: block; break-inside: avoid; }
+  .marke::before { display: none; }
+  /* Gleiche Ränder, Größen und Abstände, egal wie breit das Fenster ist */
+  .container { max-width: none; padding-inline: 0 !important; }
+  p { max-width: 158mm !important; margin-bottom: 0.8em; }
+  p, li { orphans: 3; widows: 3; }
+  h1 { max-width: none !important; font-size: 26pt !important; }
+  h2 { font-size: 18pt !important; }
+  h3, summary, .spalten h2 { max-width: none !important; font-size: 14pt !important; }
+  .kachel, .zwei-wege > li, .abgrenzung-raster > * { padding: 0 !important; border-left: 0 !important; }
+  .heisst { padding: 2mm 0 0 !important; border: 0 !important; border-top: 1px solid #999 !important; }
+  .abgrenzung, .einsatz, .job-zeile, .ruhig-abstand, .abgrenzung-seite + .region-zeile, .text-page h2, .legal h2 { margin-top: 5mm; }
+  .leistung { padding-block: 0 3mm; }
+  .leistung + .leistung { padding-top: 4mm; }
+  .bereitlegen { margin-top: 5mm; padding-block: 3mm; }
+  .saetze li { padding-block: 1mm; background: none; }
+  .faq-group { margin-bottom: 4mm; }
+  summary { min-height: 0 !important; padding: 2mm 0 0.5mm !important; }
+  .antwort { padding: 0 0 2mm !important; }
+
   /* Nur einen Abschnitt drucken (z. B. „Für Angehörige“): Rest ausblenden, Kontakt bleibt */
-  html.druck-teil main > :not(.druck-ziel), html.druck-teil .fuss-logo { display: none !important; }
+  html.druck-teil main > :not(.druck-ziel) { display: none !important; }
   html.druck-teil .druck-ziel { padding-top: 0 !important; }
 }
 

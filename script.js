@@ -1,6 +1,6 @@
 // Alltagsfels – kleine Helfer für alle Seiten.
 // Alle Inhalte sind auch ohne JavaScript sichtbar. Dieses Skript ergänzt nur
-// Menü, Schriftgröße, Drucken und die Formular-Anzeige.
+// Menü, Schriftgröße, Drucken, Text kopieren und die Formular-Anzeige.
 
 // Zeichen für die Sicherung im Kopf der Seiten: Skript ist geladen
 window.alltagsfelsBereit = true;
@@ -8,6 +8,13 @@ window.alltagsfelsBereit = true;
 // Aktuelles Jahr im Fußbereich
 document.querySelectorAll(".year").forEach(function (el) {
   el.textContent = new Date().getFullYear();
+});
+
+// Was mit einer Frist zu tun hat, verschwindet nach dem letzten Tag von selbst (data-bis="2027-06-30")
+document.querySelectorAll("[data-bis]").forEach(function (el) {
+  var heute = new Date();
+  var tag = heute.getFullYear() * 10000 + (heute.getMonth() + 1) * 100 + heute.getDate();
+  if (tag > Number(el.getAttribute("data-bis").replace(/-/g, ""))) el.hidden = true;
 });
 
 // Menü auf- und zuklappen (solange die volle Navigation nicht in eine Zeile passt)
@@ -19,14 +26,21 @@ function menueIstOffen() {
 }
 function menueSetzen(offen, fokusZurueck) {
   if (!menueKnopf || !menue) return;
-  if (offen && kopf) {
-    // Die Fläche beginnt direkt unter dem Kopf und reicht bis zum unteren Rand
+  // Die Fläche beginnt direkt unter dem Kopf und reicht bis zum unteren Rand
+  var flaecheSetzen = function () {
     var unten = Math.max(0, Math.round(kopf.getBoundingClientRect().bottom));
     document.documentElement.style.setProperty("--menue-oben", unten + "px");
-  }
+  };
+  if (offen && kopf) flaecheSetzen();
   menueKnopf.setAttribute("aria-expanded", String(offen));
   menue.classList.toggle("ist-offen", offen);
   document.documentElement.classList.toggle("menue-offen", offen);
+  // Passt das Menü nicht ganz (Handy quer, stark vergrößert), die Zeilen über dem Kopf wegschieben
+  if (offen && kopf && menue.scrollHeight > menue.clientHeight + 1 && window.scrollY < kopf.offsetTop) {
+    window.scrollTo({ top: kopf.offsetTop, behavior: "instant" });
+    flaecheSetzen();
+    setTimeout(flaecheSetzen, 250); // der Kopf wird danach noch etwas schmaler
+  }
   if (offen) {
     var erster = menue.querySelector("a");
     if (erster) erster.focus();
@@ -99,6 +113,7 @@ if (schriftKnoepfe.length) {
 
 // „Seite ausdrucken“ – mit data-drucken="id" nur dieser Abschnitt (plus Kontakt im Fuß)
 var druckZiel = null;
+var mitTouch = "ontouchstart" in window;
 function druckTeilAufheben() {
   document.documentElement.classList.remove("druck-teil");
   if (druckZiel) druckZiel.classList.remove("druck-ziel");
@@ -106,6 +121,7 @@ function druckTeilAufheben() {
 }
 document.querySelectorAll("[data-drucken]").forEach(function (knopf) {
   knopf.addEventListener("click", function () {
+    druckTeilAufheben();
     var id = knopf.getAttribute("data-drucken");
     var abschnitt = id ? document.getElementById(id) : null;
     if (abschnitt) {
@@ -115,10 +131,31 @@ document.querySelectorAll("[data-drucken]").forEach(function (knopf) {
     }
     window.print();
     // Manche Browser feuern „afterprint“ nicht zuverlässig
-    setTimeout(druckTeilAufheben, 1000);
+    if (!mitTouch) setTimeout(druckTeilAufheben, 1000);
   });
 });
-window.addEventListener("afterprint", druckTeilAufheben);
+// Handy und Tablet melden „afterprint“ schon, während das Druck-Fenster noch offen ist (iPhone: WebKit-Fehler 245171).
+// Dort gilt die Auswahl deshalb, bis jemand die Seite wieder antippt.
+(mitTouch ? ["touchstart", "mousedown", "keydown"] : ["afterprint"]).forEach(function (art) {
+  window.addEventListener(art, druckTeilAufheben, true);
+});
+
+// „Text kopieren“: data-kopieren="id" legt den Text dieses Kastens in die Zwischenablage
+document.querySelectorAll("[data-kopieren]").forEach(function (knopf) {
+  var quelle = document.getElementById(knopf.getAttribute("data-kopieren"));
+  var meldung = knopf.closest("section").querySelector(".kopiert");
+  if (!quelle || !meldung || !navigator.clipboard) {
+    knopf.hidden = true;
+    return;
+  }
+  knopf.addEventListener("click", function () {
+    navigator.clipboard.writeText(quelle.innerText.trim()).then(function () {
+      meldung.textContent = "Kopiert. Fügen Sie den Text jetzt in Ihren Brief oder Ihre E-Mail ein.";
+    }, function () {
+      meldung.textContent = "Das hat nicht geklappt. Bitte markieren Sie den Text und kopieren Sie ihn selbst.";
+    });
+  });
+});
 
 // Direkter Verweis auf eine Frage, zum Beispiel fragen#steuer: Antwort gleich aufklappen
 function frageAufklappen() {
@@ -168,6 +205,14 @@ document.querySelectorAll("form.contact-form").forEach(function (form) {
   var sendeFehler = form.querySelector(".senden-fehler");
   var sendeGrund = form.querySelector(".senden-grund");
   var button = form.querySelector('button[type="submit"]');
+  var dauert = form.querySelector(".senden-dauert p");
+  var hinweisUhr, endeUhr;
+
+  function uhrenAus() {
+    clearTimeout(hinweisUhr);
+    clearTimeout(endeUhr);
+    if (dauert) dauert.hidden = true;
+  }
 
   function erreichbarPruefen() {
     if (!mail || !telefon || !fehler) return true;
@@ -186,6 +231,7 @@ document.querySelectorAll("form.contact-form").forEach(function (form) {
   });
 
   function sendenFehlgeschlagen(grund) {
+    uhrenAus();
     knopfSetzen(button, false);
     if (!sendeFehler) return;
     if (sendeGrund) sendeGrund.textContent = grund || "";
@@ -215,22 +261,36 @@ document.querySelectorAll("form.contact-form").forEach(function (form) {
       sendenFehlgeschlagen("Das Formular wird gerade eingerichtet.");
       return;
     }
-    var daten = new URLSearchParams(new FormData(form));
+    if (navigator.onLine === false) {
+      sendenFehlgeschlagen("Ihr Gerät hat gerade keine Verbindung zum Internet.");
+      return;
+    }
+    // Schlechtes Netz: nach 10 Sekunden einen Hinweis zeigen, nach 60 Sekunden aufhören
+    var abbruch = window.AbortController ? new AbortController() : null;
+    var zuLangsam = false;
+    hinweisUhr = setTimeout(function () { if (dauert) dauert.hidden = false; }, 10000);
+    endeUhr = setTimeout(function () {
+      zuLangsam = true;
+      if (abbruch) abbruch.abort();
+    }, 60000);
+    var daten;
+    try { daten = new URLSearchParams(new FormData(form)); } catch (zuAlt) { uhrenAus(); form.submit(); return; }
     daten.set("antwort", "json");
-    fetch(form.action, { method: "POST", body: daten, credentials: "omit", referrerPolicy: "origin" })
+    fetch(form.action, { method: "POST", body: daten, credentials: "omit", referrerPolicy: "origin", signal: abbruch ? abbruch.signal : undefined })
       .then(function (antwort) {
         if (!antwort.ok) throw new Error("HTTP " + antwort.status);
         return antwort.json();
       })
       .then(function (ergebnis) {
         if (ergebnis && ergebnis.ok === true) {
+          uhrenAus();
           window.location.href = new URL(form.getAttribute("data-danke") || "danke", window.location.href).href;
         } else {
           sendenFehlgeschlagen(ergebnis && typeof ergebnis.fehler === "string" ? ergebnis.fehler : "");
         }
       })
       .catch(function () {
-        sendenFehlgeschlagen("");
+        sendenFehlgeschlagen(zuLangsam ? "Die Verbindung ist gerade sehr langsam." : "");
       });
   });
 });

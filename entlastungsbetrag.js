@@ -14,11 +14,6 @@
     return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
   }
 
-  // Was mit einer Frist zu tun hat, verschwindet nach dem letzten Tag von selbst (data-bis="2027-06-30")
-  document.querySelectorAll("[data-bis]").forEach(function (el) {
-    if (tagHeute() > Number(el.getAttribute("data-bis").replace(/-/g, ""))) el.hidden = true;
-  });
-
   // Vierteljahr eines Tages: erster Monat, Name und letzter Tag
   function vierteljahr(tag) {
     var jahr = Math.floor(tag / 10000);
@@ -44,7 +39,7 @@
     return Number(t.replace(",", "."));
   }
 
-  // Der Rechner. angaben: { grad, seit, monat, genutzt, betrag }. Ergebnis: { titel, zeilen, saetze, link }
+  // Der Rechner. angaben: { grad, seit, monat, genutzt, betrag }. Ergebnis: { titel, zeilen, saetze, link }, link = Verweis zur Seite „Pflegegrad beantragen“
   function rechne(angaben, heute) {
     var satz = [];
     if (angaben.grad === "kein") {
@@ -55,7 +50,8 @@
           "Den Pflegegrad beantragen Sie bei Ihrer Pflegekasse. Ein Anruf genügt für den Anfang.",
           "Warten Sie nicht: Geld gibt es frühestens ab dem Monat, in dem Ihr Antrag bei der Pflegekasse ankommt.",
           "Auf Wunsch helfen wir beim Antrag. Bis dahin können Sie unsere Betreuung selbst bezahlen."
-        ]
+        ],
+        link: "So beantragen Sie einen Pflegegrad"
       };
     }
     if (angaben.grad === "1" && angaben.seit === "2027") {
@@ -63,9 +59,11 @@
         titel: "Für einen neuen Pflegegrad 1 gibt es den Entlastungsbetrag nicht mehr.",
         zeilen: [],
         saetze: [
+          "Haben Sie den Antrag noch 2026 gestellt? Dann fragen Sie Ihre Pflegekasse, was für Sie gilt.",
           "Unsere Betreuung können Sie selbst bezahlen.",
           "Wird es schlechter? Dann können Sie einen höheren Pflegegrad beantragen. Damit gibt es bis zu " + euro(VIERTELJAHR) + " je Vierteljahr."
-        ]
+        ],
+        link: "So beantragen Sie einen Pflegegrad"
       };
     }
     if (angaben.grad === "1" && heute > 20280630) {
@@ -82,6 +80,7 @@
     var summe = 0;
     var halbjahr = ab <= 20270630;            // so lange lässt sich Geld aus 2026 noch nutzen
 
+    if (angaben.grad === "1" && angaben.seit === "2026") satz.push("Haben Sie den Bescheid erst 2027 bekommen? Dann fragen Sie Ihre Pflegekasse, ob das auch für Sie gilt.");
     if (halbjahr && angaben.seit !== "2027") {
       var voll = MONAT_2026 * (angaben.seit === "vorher" ? 12 : 13 - angaben.monat);
       var rest = angaben.genutzt === "alles" ? 0 : angaben.genutzt === "teil" ? Math.max(0, voll - angaben.betrag) : voll;
@@ -189,6 +188,13 @@
       ziel.appendChild(liste);
     }
     ergebnis.saetze.forEach(function (s) { ziel.appendChild(absatz(s)); });
+    if (ergebnis.link) {
+      var weg = absatz(""), verweis = document.createElement("a");
+      verweis.href = "pflegegrad-beantragen";
+      verweis.textContent = ergebnis.link;
+      weg.appendChild(verweis);
+      ziel.appendChild(weg);
+    }
     kasten.hidden = false;
     abschnitt.classList.add("hat-ergebnis");
     document.getElementById("ergebnis-titel").focus({ preventScroll: true });
