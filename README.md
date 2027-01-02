@@ -40,6 +40,7 @@ Später:
 - `entlastungsbetrag.html` mit `entlastungsbetrag.js`: Fristen und Rechner zum Entlastungsbetrag. Der Rechner rechnet nur im Browser, nichts wird gesendet oder gespeichert
 - `pflegegrad-beantragen.html`: Schritte, Mustertext (als E-Mail öffnen, kopieren, als Brief drucken), Pflege-Tagebuch zum Ausdrucken und Beratungsstellen in unseren Städten
 - `hilfe-fuer-eltern.html`: für Töchter und Söhne (Anzeichen, Gespräch, erste Schritte, was man eine Alltagshilfe fragen kann). Die Antworten dort (Kündigung, Führungszeugnis, Notfall, Schlüssel, Übersicht) müssen zum Betreuungsvertrag passen, ebenso die gleichen Fragen in `fragen.html`
+- `begleitung-zum-arzt.html`: Begleitung zum Arzt und zu Terminen, mit Zettel für den Arzttermin zum Ausdrucken. Die Regel zum Taxi steht auch in `fragen.html`
 - `betreuung-bei-demenz.html`: Betreuung bei Demenz, Tipps für den Anfang, Beratungsstellen
 - Auf jeder Seite: Was `data-bis="JJJJ-MM-TT"` trägt, verschwindet nach diesem Tag von selbst (`script.js`)
 - `kontakt.html`: Kontaktformular; `mitarbeiten.html`: Stellenangebot mit Bewerbungsformular (als „Jobs“ verlinkt)

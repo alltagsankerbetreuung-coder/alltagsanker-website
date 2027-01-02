@@ -313,3 +313,38 @@ window.addEventListener("pageshow", function (event) {
     bewerbung.hidden = false;
   }
 })();
+
+// Handy: Anruf-Leiste am unteren Rand. Sie erscheint erst nach dem ersten Bildschirm und nur,
+// solange keine Telefonnummer und kein Fuß zu sehen ist. Nicht auf Seiten mit Kontaktformular.
+(function () {
+  var nummern = document.querySelectorAll('main a[href="tel:+4920417230741"]');
+  var fuss = document.querySelector("footer");
+  if (!nummern.length || !fuss || !document.querySelector(".abschluss, .abschluss-band") || document.querySelector("form.contact-form")) return;
+  var leiste = document.createElement("aside");
+  leiste.className = "anruf-leiste";
+  leiste.setAttribute("aria-label", "Anrufen");
+  leiste.innerHTML = '<a class="btn" href="tel:+4920417230741"><svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#i-telefon"/></svg><span>Anrufen: <span class="nummer">02041 7230741</span></span></a>';
+  document.body.appendChild(leiste);
+  var geplant = false;
+  function pruefen() {
+    geplant = false;
+    var hoehe = window.innerHeight;
+    var feld = document.activeElement && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName);
+    var zeigen = window.scrollY > hoehe * 0.8 && !feld && fuss.getBoundingClientRect().top > hoehe;
+    for (var i = 0; zeigen && i < nummern.length; i++) {
+      var r = nummern[i].getBoundingClientRect();
+      if (r.height && r.bottom > 0 && r.top < hoehe) zeigen = false;
+    }
+    leiste.classList.toggle("ist-da", zeigen);
+  }
+  function planen() {
+    if (geplant) return;
+    geplant = true;
+    window.requestAnimationFrame(pruefen);
+  }
+  window.addEventListener("scroll", planen, { passive: true });
+  window.addEventListener("resize", planen);
+  document.addEventListener("focusin", planen);
+  document.addEventListener("focusout", planen);
+  pruefen();
+})();
