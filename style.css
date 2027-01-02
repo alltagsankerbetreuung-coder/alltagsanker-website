@@ -2211,6 +2211,7 @@ main > section:not([class]) { padding-block: var(--folge); }
   .luecke { height: 6mm; border-color: #000; }
   html:not(.druck-teil) .muster p { margin-bottom: 2mm; }
   html.druck-teil .luecke { height: 9mm; }
+  html.druck-teil #zettel .luecke { height: 12mm; }
   .tagebuch { max-width: none; }
   .tagebuch th { background: #fff; color: #000; }
   .tagebuch th, .tagebuch td { border-color: #000; }
