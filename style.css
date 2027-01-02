@@ -2100,13 +2100,39 @@ main > section:not([class]) { padding-block: var(--folge); }
 
 /* ---------- 14. Druck ---------- */
 
+/* Anruf-Leiste am Handy (script.js) */
+.anruf-leiste { display: none; }
+@media (max-width: 47.99em) and (min-height: 30em) {
+  html { scroll-padding-bottom: 6rem; }
+  .anruf-leiste {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    padding: 0.5rem var(--gutter);
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    background: var(--creme);
+    border-top: 1px solid var(--line);
+    visibility: hidden;
+    transform: translateY(100%);
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  .anruf-leiste.ist-da { visibility: visible; transform: none; }
+  .menue-offen .anruf-leiste { visibility: hidden; }
+  .anruf-leiste .btn { width: 100%; min-height: 3rem; padding: 0.4rem 0.5rem; font-size: min(var(--fs-ui), 5.2vw); }
+  .anruf-leiste .nummer { white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .anruf-leiste { transition: none; } }
+
 @media print {
   @page { margin: 15mm 16mm; }
   html, html.schrift-2, html.schrift-3 { font-size: 12pt; }
   body { background: #fff; color: #000; font-size: 12pt; line-height: 1.4; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 
-  .kopfleiste, .hauptmenue, .menue-knopf, .btn-kopf, .skip-link,
+  .kopfleiste, .hauptmenue, .menue-knopf, .btn-kopf, .skip-link, .anruf-leiste,
   .btn, .knopf-reihe, .pfeil-link, .knopf-text, .kopf-zeile, form, .abschluss, .abschluss-band,
   .schichtkante, .fuss-kante, .hoehenlinien, .weiche, .fuss-werkzeuge,
   .hero-bild, .seiten-kopf-bild, .besuch-bild, .leistung-bild, .abschluss-fels, .karte, .js .nur-js, .js .knopf-text.nur-js,
